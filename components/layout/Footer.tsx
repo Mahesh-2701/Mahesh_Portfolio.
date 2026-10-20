@@ -218,10 +218,16 @@ export default function Footer() {
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
             <a
-              href="/mahesh-resume.pdf"
+              href="/Mahesh_Resume.pdf"
               download="Mahesh_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => {
+                if (e.button === 0 && !e.metaKey && !e.ctrlKey) {
+                  e.preventDefault();
+                  window.dispatchEvent(new CustomEvent("open-resume-modal"));
+                }
+              }}
               style={{
                 color: "var(--accent)",
                 textDecoration: "none",

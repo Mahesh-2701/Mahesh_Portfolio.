@@ -165,7 +165,7 @@ export default function Hero() {
                   Connect
                 </a>
                 <a
-                  href="/mahesh-resume.pdf"
+                  href="/Mahesh_Resume.pdf"
                   download="Mahesh_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"

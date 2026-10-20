@@ -162,7 +162,7 @@ export default function ResumeModal({
               {/* Actions */}
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <a
-                  href="/mahesh-resume.pdf"
+                  href="/Mahesh_Resume.pdf"
                   download="Mahesh_Resume.pdf"
                   className="btn-primary"
                   style={{
@@ -177,7 +177,7 @@ export default function ResumeModal({
                 </a>
 
                 <a
-                  href="/mahesh-resume.pdf"
+                  href="/Mahesh_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-secondary"
@@ -236,7 +236,7 @@ export default function ResumeModal({
             >
               {/* PDF Iframe for modern desktop/tablet */}
               <iframe
-                src="/mahesh-resume.pdf#toolbar=1&navpanes=0&scrollbar=1"
+                src="/Mahesh_Resume.pdf#toolbar=1&navpanes=0&scrollbar=1"
                 title="Mahesh Resume Document"
                 style={{
                   width: "100%",
@@ -285,7 +285,7 @@ export default function ResumeModal({
                     Need a direct copy?
                   </span>
                   <a
-                    href="/mahesh-resume.pdf"
+                    href="/Mahesh_Resume.pdf"
                     download="Mahesh_Resume.pdf"
                     style={{
                       fontFamily: "var(--font-mono), monospace",

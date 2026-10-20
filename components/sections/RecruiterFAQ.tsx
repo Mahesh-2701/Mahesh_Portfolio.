@@ -274,7 +274,7 @@ export default function RecruiterFAQ() {
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "0.5rem" }}>
                 <a
-                  href="/mahesh-resume.pdf"
+                  href="/Mahesh_Resume.pdf"
                   download="Mahesh_Resume.pdf"
                   className="btn-secondary"
                   style={{

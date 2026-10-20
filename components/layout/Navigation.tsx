@@ -186,7 +186,7 @@ export default function Navigation() {
 
           {/* Downloadable / Previewable Resume Button */}
           <a
-            href="/mahesh-resume.pdf"
+            href="/Mahesh_Resume.pdf"
             download="Mahesh_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"

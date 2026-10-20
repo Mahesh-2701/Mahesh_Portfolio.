@@ -280,10 +280,16 @@ export default function About() {
                 {/* Resume Download CTA */}
                 <div style={{ marginTop: "1rem", paddingTop: "0.75rem", borderTop: "1px solid var(--divider-subtle)" }}>
                   <a
-                    href="/mahesh-resume.pdf"
+                    href="/Mahesh_Resume.pdf"
                     download="Mahesh_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey) {
+                        e.preventDefault();
+                        window.dispatchEvent(new CustomEvent("open-resume-modal"));
+                      }
+                    }}
                     className="btn-secondary"
                     style={{
                       width: "100%",

@@ -81,7 +81,7 @@ A modern, high-performance developer portfolio built with **Next.js 16 (App Rout
 ├── data/
 │   └── profile.ts          # Structured single source of truth data
 └── public/
-    └── mahesh-resume.pdf   # Verified 2026 downloadable resume
+    └── Mahesh_Resume.pdf   # Verified 2026 downloadable resume
 ```
 
 ---
