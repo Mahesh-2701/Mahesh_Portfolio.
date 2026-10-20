@@ -401,7 +401,9 @@ body {
 .education-grid > *,
 .contact-grid > *,
 .footer-grid > *,
-.skills-grid > * {
+.skills-grid > *,
+.achievements-grid > *,
+.faq-grid > * {
   min-width: 0;
 }
 
