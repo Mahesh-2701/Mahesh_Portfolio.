@@ -1,6 +1,8 @@
 "use client";
 
 import { Reveal, Stagger, fadeUp, fadeIn, LineDraw } from "../motion";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
+import SkillIcon from "../ui/SkillIcon";
 import { motion } from "framer-motion";
 import { FileDown } from "lucide-react";
 
@@ -96,60 +98,19 @@ export default function About() {
           {/* Right — Technical annotations + architecture sketch */}
           <div>
             <Reveal variants={fadeUp} delay={0.3}>
-              <div
-                style={{
-                  background: "var(--bg-secondary)",
-                  border: "1px solid var(--divider)",
-                  padding: "var(--space-md)",
-                  position: "relative",
-                }}
-              >
-                {/* Corner markers */}
-                <span
+              <Tilt maxTilt={6} perspective={1000}>
+                <TiltContent
                   style={{
-                    position: "absolute",
-                    top: -1,
-                    left: -1,
-                    width: 12,
-                    height: 12,
-                    borderTop: "1px solid var(--accent)",
-                    borderLeft: "1px solid var(--accent)",
+                    background: "var(--bg-secondary)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    border: "1px solid var(--divider)",
+                    borderRadius: "24px",
+                    padding: "var(--space-md)",
+                    position: "relative",
+                    boxShadow: "0 20px 56px -18px rgba(0, 0, 0, 0.65)",
                   }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    top: -1,
-                    right: -1,
-                    width: 12,
-                    height: 12,
-                    borderTop: "1px solid var(--accent)",
-                    borderRight: "1px solid var(--accent)",
-                  }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    bottom: -1,
-                    left: -1,
-                    width: 12,
-                    height: 12,
-                    borderBottom: "1px solid var(--accent)",
-                    borderLeft: "1px solid var(--accent)",
-                  }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    bottom: -1,
-                    right: -1,
-                    width: 12,
-                    height: 12,
-                    borderBottom: "1px solid var(--accent)",
-                    borderRight: "1px solid var(--accent)",
-                  }}
-                />
-
+                >
                 <div
                   style={{
                     fontFamily: "var(--font-mono), monospace",
@@ -209,8 +170,9 @@ export default function About() {
                       >
                         <span
                           style={{
-                            width: 6,
-                            height: 6,
+                            width: 7,
+                            height: 7,
+                            borderRadius: "50%",
                             background: item.color,
                           }}
                         />
@@ -241,12 +203,17 @@ export default function About() {
                               fontFamily: "var(--font-mono), monospace",
                               fontSize: "0.65rem",
                               color: "var(--text-secondary)",
-                              background: "var(--bg-primary)",
-                              padding: "0.2em 0.5em",
+                              background: "rgba(9, 8, 5, 0.55)",
+                              padding: "0.28em 0.7em",
+                              borderRadius: "999px",
                               border: "1px solid var(--divider-subtle)",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "0.38rem",
                             }}
                           >
-                            {tech}
+                            <SkillIcon name={tech} size={12} />
+                            <span>{tech}</span>
                           </span>
                         ))}
                       </div>
@@ -273,15 +240,15 @@ export default function About() {
                     justifyContent: "space-between",
                   }}
                 >
-                  <span>09.94° N, 78.12° E</span>
-                  <span>MADURAI, IN</span>
+                  <span>INDIA</span>
+                  <span>REMOTE READY</span>
                 </div>
 
                 {/* Resume Download CTA */}
                 <div style={{ marginTop: "1rem", paddingTop: "0.75rem", borderTop: "1px solid var(--divider-subtle)" }}>
                   <a
                     href="/Mahesh_Resume.pdf"
-                    download="Mahesh_Resume.pdf"
+                    download="Mahesh's Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => {
@@ -296,16 +263,17 @@ export default function About() {
                       justifyContent: "center",
                       padding: "0.55rem 1rem",
                       fontSize: "0.75rem",
-                      borderColor: "rgba(199, 255, 79, 0.35)",
+                      borderColor: "rgba(245, 184, 65, 0.35)",
                       color: "var(--accent)",
-                      background: "rgba(199, 255, 79, 0.04)",
+                      background: "rgba(245, 184, 65, 0.04)",
                     }}
                   >
                     <FileDown size={14} />
                     Download Official Resume (PDF)
                   </a>
                 </div>
-              </div>
+                </TiltContent>
+              </Tilt>
             </Reveal>
           </div>
         </div>

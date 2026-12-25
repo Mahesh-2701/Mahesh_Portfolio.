@@ -2,9 +2,13 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowDown, ArrowRight, FileText } from "lucide-react";
-import { WordReveal, Reveal, fadeUp, fadeIn } from "../motion";
+import { ArrowDown, FileText, Mail } from "lucide-react";
+import { Reveal, fadeUp, fadeIn } from "../motion";
 import HeroVisual from "./HeroVisual";
+import SocialIconButton, {
+  GithubBrandIcon,
+  LinkedinBrandIcon,
+} from "../ui/SocialIconButton";
 
 function GithubIcon({ size = 14 }: { size?: number }) {
   return (
@@ -110,28 +114,28 @@ export default function Hero() {
             {/* Name / Headline */}
             <h1 className="hero-headline font-display">
               <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 style={{ display: "block" }}
               >
                 I build products
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                transition={{ duration: 0.65, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 style={{ display: "block" }}
               >
                 where engineering
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                transition={{ duration: 0.65, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 style={{ display: "block" }}
               >
-                meets <span style={{ color: "var(--accent)" }}>practical AI</span>.
+                meets <span className="text-gradient-gold">practical AI</span>.
               </motion.span>
             </h1>
 
@@ -154,19 +158,9 @@ export default function Hero() {
             {/* CTAs */}
             <Reveal variants={fadeUp} delay={1.1}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", alignItems: "center" }}>
-                <a href="#skills" className="btn-primary">
-                  Technical Stack
-                  <ArrowRight size={16} />
-                </a>
-                <a href="#work" className="btn-secondary">
-                  Featured Projects
-                </a>
-                <a href="#contact" className="btn-secondary">
-                  Connect
-                </a>
                 <a
                   href="/Mahesh_Resume.pdf"
-                  download="Mahesh_Resume.pdf"
+                  download="Mahesh's Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => {
@@ -181,7 +175,7 @@ export default function Hero() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "0.45rem",
-                    borderColor: "rgba(199, 255, 79, 0.4)",
+                    borderColor: "rgba(245, 184, 65, 0.4)",
                     color: "var(--accent)",
                     cursor: "pointer",
                   }}
@@ -189,30 +183,24 @@ export default function Hero() {
                   <FileText size={15} />
                   Resume (PDF)
                 </a>
-                <a
-                  href="https://github.com/Mahesh-2701"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    fontFamily: "var(--font-mono), monospace",
-                    fontSize: "var(--fs-mono)",
-                    color: "var(--text-muted)",
-                    textDecoration: "none",
-                    transition: "color 0.3s ease",
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "var(--text-primary)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "var(--text-muted)")
-                  }
-                >
-                  <GithubIcon size={14} />
-                  View GitHub
-                </a>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
+                  <SocialIconButton
+                    href="https://github.com/Mahesh-2701"
+                    label="GitHub Profile"
+                    icon={<GithubBrandIcon size={18} />}
+                  />
+                  <SocialIconButton
+                    href="https://linkedin.com/in/mahesh-v27"
+                    label="LinkedIn Profile"
+                    icon={<LinkedinBrandIcon size={18} />}
+                  />
+                  <SocialIconButton
+                    href="mailto:maheshmdu27@gmail.com"
+                    external={false}
+                    label="Send Email"
+                    icon={<Mail size={18} />}
+                  />
+                </div>
               </div>
             </Reveal>
           </div>

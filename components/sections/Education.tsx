@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Calendar, MapPin } from "lucide-react";
 import { education } from "@/data/profile";
 import { Reveal, Stagger, fadeUp, fadeIn } from "../motion";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
 
 export default function Education() {
   return (
@@ -41,38 +42,19 @@ export default function Education() {
 
         {/* Degree & Coursework Card */}
         <Reveal variants={fadeUp} delay={0.2}>
-          <div
-            style={{
-              background: "var(--bg-secondary)",
-              border: "1px solid var(--divider)",
-              padding: "clamp(1.5rem, 4vw, 3rem)",
-              position: "relative",
-            }}
-          >
-            {/* Corner technical brackets */}
-            <span
+          <Tilt maxTilt={4} perspective={1100}>
+            <TiltContent
               style={{
-                position: "absolute",
-                top: -1,
-                left: -1,
-                width: 14,
-                height: 14,
-                borderTop: "2px solid var(--accent-secondary)",
-                borderLeft: "2px solid var(--accent-secondary)",
+                background: "var(--bg-secondary)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1px solid var(--divider)",
+                borderRadius: "24px",
+                padding: "clamp(1.5rem, 4vw, 3rem)",
+                position: "relative",
+                boxShadow: "0 20px 56px -18px rgba(0, 0, 0, 0.65)",
               }}
-            />
-            <span
-              style={{
-                position: "absolute",
-                bottom: -1,
-                right: -1,
-                width: 14,
-                height: 14,
-                borderBottom: "2px solid var(--accent-secondary)",
-                borderRight: "2px solid var(--accent-secondary)",
-              }}
-            />
-
+            >
             <div className="education-grid">
               {/* Institution details */}
               <div>
@@ -87,9 +69,10 @@ export default function Education() {
                     textTransform: "uppercase",
                     letterSpacing: "0.15em",
                     marginBottom: "0.75rem",
-                    background: "rgba(140, 169, 255, 0.1)",
-                    padding: "0.25rem 0.6rem",
-                    border: "1px solid rgba(140, 169, 255, 0.2)",
+                    background: "var(--accent-dim)",
+                    padding: "0.3rem 0.75rem",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(245, 184, 65, 0.25)",
                   }}
                 >
                   <GraduationCap size={14} color="var(--accent-secondary)" />
@@ -135,7 +118,7 @@ export default function Education() {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <MapPin size={14} color="var(--text-muted)" />
-                    <span>Madurai, Tamil Nadu, India</span>
+                    <span>India</span>
                   </div>
                 </div>
               </div>
@@ -207,7 +190,8 @@ export default function Education() {
                 </p>
               </div>
             </div>
-          </div>
+            </TiltContent>
+          </Tilt>
         </Reveal>
       </div>
     </section>

@@ -3,8 +3,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileDown } from "lucide-react";
+import GooeyNav from "../ui/GooeyNav";
+import ShinyText from "../ui/ShinyText";
 
 const navLinks = [
+  { label: "Home", href: "#hero" },
   { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
@@ -15,16 +18,17 @@ const navLinks = [
 ];
 
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isCompactDesktop, setIsCompactDesktop] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
+    const handleResize = () => {
+      setIsCompactDesktop(window.innerWidth < 1240);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleResize();
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   /* Track active section */
@@ -33,7 +37,10 @@ export default function Navigation() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
+            const idx = navLinks.findIndex((link) => link.href === `#${entry.target.id}`);
+            if (idx !== -1) {
+              setActiveIndex(idx);
+            }
           }
         });
       },
@@ -62,300 +69,350 @@ export default function Navigation() {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = useCallback(
-    (href: string) => {
-      setMobileOpen(false);
-      const el = document.querySelector(href);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    },
-    []
-  );
+  const handleNavClick = useCallback((href: string) => {
+    setMobileOpen(false);
+    if (href === "#hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
+  const gooeyItems = navLinks.map((link) => ({
+    label: link.label,
+    href: link.href,
+  }));
 
   return (
     <>
-      <nav
+      <div
         style={{
           position: "fixed",
-          top: 0,
+          top: "clamp(0.75rem, 2vw, 1.25rem)",
           left: 0,
           right: 0,
           zIndex: 100,
-          height: "var(--nav-height)",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 clamp(1.25rem, 4vw, 3rem)",
-          background: scrolled ? "rgba(11, 12, 14, 0.92)" : "rgba(11, 12, 14, 0.75)",
-          backdropFilter: "blur(20px) saturate(1.5)",
-          WebkitBackdropFilter: "blur(20px) saturate(1.5)",
-          borderBottom: scrolled ? "1px solid var(--divider)" : "1px solid var(--divider-subtle)",
-          transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+          justifyContent: "center",
+          padding: "0 clamp(0.75rem, 3vw, 1.5rem)",
+          pointerEvents: "none",
         }}
-        role="navigation"
-        aria-label="Main navigation"
       >
-        {/* Wordmark */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
+        <motion.header
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          role="banner"
           style={{
-            fontFamily: "var(--font-display), 'Space Grotesk', sans-serif",
-            fontSize: "1.125rem",
-            fontWeight: 700,
-            color: "var(--text-primary)",
-            textDecoration: "none",
-            letterSpacing: "-0.02em",
+            pointerEvents: "auto",
             display: "flex",
             alignItems: "center",
-            gap: "0.5rem",
+            justifyContent: "space-between",
+            gap: isCompactDesktop ? "0.75rem" : "1.25rem",
+            padding: "0.5rem 0.6rem 0.5rem 1.25rem",
+            borderRadius: "999px",
+            maxWidth: "100%",
+            width: "fit-content",
+            background: "rgba(12, 10, 6, 0.52)",
+            backdropFilter: "blur(18px) saturate(1.4)",
+            WebkitBackdropFilter: "blur(18px) saturate(1.4)",
+            border: "1px solid rgba(245, 184, 65, 0.22)",
+            boxShadow:
+              "0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 138, 0.1)",
           }}
         >
-          <span
-            style={{
-              width: 8,
-              height: 8,
-              background: "var(--accent)",
-              display: "inline-block",
-            }}
-          />
-          MAHESH<span style={{ color: "var(--accent)" }}>.DEV</span>
-        </a>
-
-        {/* Desktop Links */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "2.5rem",
-          }}
-          className="nav-desktop"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(link.href);
-              }}
-              style={{
-                fontFamily: "var(--font-mono), 'JetBrains Mono', monospace",
-                fontSize: "0.75rem",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase" as const,
-                color:
-                  activeSection === link.href
-                    ? "var(--accent)"
-                    : "var(--text-secondary)",
-                textDecoration: "none",
-                transition: "color 0.3s ease",
-                position: "relative" as const,
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "var(--text-primary)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color =
-                  activeSection === link.href
-                    ? "var(--accent)"
-                    : "var(--text-secondary)")
-              }
-            >
-              {link.label}
-              {activeSection === link.href && (
-                <motion.span
-                  layoutId="nav-indicator"
-                  style={{
-                    position: "absolute",
-                    bottom: -6,
-                    left: 0,
-                    right: 0,
-                    height: 1,
-                    background: "var(--accent)",
-                  }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-            </a>
-          ))}
-
-          {/* Downloadable / Previewable Resume Button */}
+          {/* Wordmark */}
           <a
-            href="/Mahesh_Resume.pdf"
-            download="Mahesh_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#hero"
             onClick={(e) => {
-              if (e.button === 0 && !e.metaKey && !e.ctrlKey) {
-                e.preventDefault();
-                window.dispatchEvent(new CustomEvent("open-resume-modal"));
-              }
+              e.preventDefault();
+              setActiveIndex(0);
+              handleNavClick("#hero");
             }}
-            title="Click to preview in-page, right-click to download PDF"
             style={{
-              fontFamily: "var(--font-mono), 'JetBrains Mono', monospace",
-              fontSize: "0.7rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--accent)",
-              border: "1px solid rgba(199, 255, 79, 0.35)",
-              background: "var(--accent-dim)",
-              padding: "0.35rem 0.8rem",
-              borderRadius: "2px",
+              fontFamily: "var(--font-display), 'Sora', sans-serif",
+              fontSize: isCompactDesktop ? "0.95rem" : "1.05rem",
+              fontWeight: 700,
+              color: "#FFFDF7",
               textDecoration: "none",
-              display: "inline-flex",
+              letterSpacing: "-0.02em",
+              display: "flex",
               alignItems: "center",
-              gap: "0.4rem",
-              transition: "all 0.2s ease",
+              flexShrink: 0,
+              paddingRight: "0.25rem",
             }}
           >
-            <FileDown size={13} />
-            Resume
+            <ShinyText
+              text="Mahesh.dev"
+              color="#F5B841"
+              shineColor="#FFFDF7"
+              speed={2.2}
+              delay={1}
+              shineWidth={45}
+              softness={0.85}
+              glow={0.35}
+              trigger="loop"
+            />
           </a>
-        </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          className="nav-mobile-toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          style={{
-            display: "none",
-            flexDirection: "column",
-            gap: 5,
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: 8,
-            zIndex: 110,
-          }}
-        >
-          <motion.span
+          {/* Subtle vertical divider on desktop */}
+          <span
+            className="nav-desktop"
+            aria-hidden="true"
             style={{
-              display: "block",
-              width: 24,
-              height: 1.5,
-              background: "var(--text-primary)",
-              transformOrigin: "center",
+              width: 1,
+              height: 18,
+              background: "rgba(245, 184, 65, 0.22)",
+              flexShrink: 0,
             }}
-            animate={mobileOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3 }}
           />
-          <motion.span
+
+          {/* Desktop GooeyNav (liquid droplet animation, no hover background pill) */}
+          <div
+            className="nav-desktop"
             style={{
-              display: "block",
-              width: 24,
-              height: 1.5,
-              background: "var(--text-primary)",
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 0,
             }}
-            animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.2 }}
-          />
-          <motion.span
+          >
+            <GooeyNav
+              items={gooeyItems}
+              activeIndex={activeIndex}
+              onChange={(index, item) => {
+                setActiveIndex(index);
+                if (item?.href) {
+                  handleNavClick(item.href);
+                }
+              }}
+              theme="dark"
+              color="#F5B841"
+              activeTextColor="#090805"
+              colors={["#F5B841", "#FFE08A", "#FFD166"]}
+              size={isCompactDesktop ? "sm" : "md"}
+              frame={false}
+              particleCount={15}
+              spread={48}
+              animationTime={600}
+              timeVariance={300}
+              gooeyness={0.5}
+              wobble={0.5}
+              hoverEffect={false}
+            />
+          </div>
+
+          {/* Right Actions: Glowing Resume Link + Mobile Toggle */}
+          <div
             style={{
-              display: "block",
-              width: 16,
-              height: 1.5,
-              background: "var(--text-primary)",
-              transformOrigin: "center",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.55rem",
+              flexShrink: 0,
             }}
-            animate={
-              mobileOpen
-                ? { rotate: -45, y: -6.5, width: 24 }
-                : { rotate: 0, y: 0, width: 16 }
-            }
-            transition={{ duration: 0.3 }}
-          />
-        </button>
-      </nav>
+          >
+            <span
+              className="nav-desktop"
+              aria-hidden="true"
+              style={{
+                width: 1,
+                height: 18,
+                background: "rgba(245, 184, 65, 0.22)",
+                flexShrink: 0,
+                marginRight: "0.2rem",
+              }}
+            />
+            <motion.a
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.94 }}
+              href="/Mahesh_Resume.pdf"
+              download="Mahesh's Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (e.button === 0 && !e.metaKey && !e.ctrlKey) {
+                  e.preventDefault();
+                  window.dispatchEvent(new CustomEvent("open-resume-modal"));
+                }
+              }}
+              title="Click to preview & download Resume PDF"
+              style={{
+                fontFamily: "var(--font-display), 'Sora', sans-serif",
+                fontSize: isCompactDesktop ? "0.78rem" : "0.84rem",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
+                color: "#F5B841",
+                padding: "0.35rem 0.45rem",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.42rem",
+                whiteSpace: "nowrap",
+                transition: "color 0.2s ease",
+              }}
+            >
+              <FileDown size={15} />
+              <span>Resume</span>
+            </motion.a>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="nav-mobile-toggle"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              style={{
+                display: "none",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "flex-end",
+                gap: 4.5,
+                background: "rgba(255, 255, 255, 0.04)",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                borderRadius: "999px",
+                width: 38,
+                height: 38,
+                cursor: "pointer",
+                padding: "0 9px",
+                zIndex: 110,
+              }}
+            >
+              <motion.span
+                style={{
+                  display: "block",
+                  width: 18,
+                  height: 1.5,
+                  background: "var(--text-primary)",
+                  transformOrigin: "center",
+                }}
+                animate={mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.3 }}
+              />
+              <motion.span
+                style={{
+                  display: "block",
+                  width: 18,
+                  height: 1.5,
+                  background: "var(--text-primary)",
+                }}
+                animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
+                transition={{ duration: 0.2 }}
+              />
+              <motion.span
+                style={{
+                  display: "block",
+                  width: 12,
+                  height: 1.5,
+                  background: "var(--accent)",
+                  transformOrigin: "center",
+                }}
+                animate={
+                  mobileOpen
+                    ? { rotate: -45, y: -6, width: 18 }
+                    : { rotate: 0, y: 0, width: 12 }
+                }
+                transition={{ duration: 0.3 }}
+              />
+            </button>
+          </div>
+        </motion.header>
+      </div>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(32px)" }}
+            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
             transition={{ duration: 0.3 }}
             style={{
               position: "fixed",
               inset: 0,
               zIndex: 99,
-              background: "rgba(11, 12, 14, 0.98)",
-              backdropFilter: "blur(40px)",
+              background: "rgba(9, 8, 5, 0.94)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "flex-start",
-              padding: "2rem clamp(2rem, 8vw, 4rem)",
+              padding: "5.5rem clamp(1.5rem, 8vw, 4rem) 2rem",
+              overflowY: "auto",
             }}
           >
             <nav
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: "1rem",
+                gap: "0.75rem",
+                width: "100%",
               }}
               aria-label="Mobile navigation"
             >
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -30 }}
-                  transition={{ delay: 0.1 + i * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
-                  style={{
-                    fontFamily: "var(--font-display), 'Space Grotesk', sans-serif",
-                    fontSize: "clamp(2rem, 8vw, 3.5rem)",
-                    fontWeight: 700,
-                    color:
-                      activeSection === link.href
-                        ? "var(--accent)"
-                        : "var(--text-primary)",
-                    textDecoration: "none",
-                    letterSpacing: "-0.02em",
-                    lineHeight: 1.2,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "1rem",
-                  }}
-                >
-                  <span
+              {navLinks.map((link, i) => {
+                const isActive = activeIndex === i;
+                return (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    initial={{ opacity: 0, x: -28 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{
+                      delay: 0.06 + i * 0.05,
+                      duration: 0.45,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveIndex(i);
+                      handleNavClick(link.href);
+                    }}
                     style={{
-                      fontFamily: "var(--font-mono), monospace",
-                      fontSize: "0.75rem",
-                      color: "var(--text-muted)",
-                      letterSpacing: "0.1em",
+                      fontFamily: "var(--font-display), 'Sora', sans-serif",
+                      fontSize: "clamp(1.75rem, 7vw, 3rem)",
+                      fontWeight: 700,
+                      color: isActive ? "var(--accent)" : "var(--text-primary)",
+                      textDecoration: "none",
+                      letterSpacing: "-0.02em",
+                      lineHeight: 1.2,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "1rem",
+                      padding: "0.35rem 0.75rem",
+                      transition: "color 0.2s ease, transform 0.2s ease",
+                      transform: isActive ? "scale(1.04)" : "scale(1)",
+                      transformOrigin: "left center",
                     }}
                   >
-                    0{i + 1}
-                  </span>
-                  {link.label}
-                </motion.a>
-              ))}
+                    <span
+                      style={{
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: "0.75rem",
+                        color: isActive ? "var(--accent)" : "var(--text-muted)",
+                        letterSpacing: "0.1em",
+                      }}
+                    >
+                      0{i + 1}
+                    </span>
+                    {link.label}
+                  </motion.a>
+                );
+              })}
             </nav>
 
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ delay: 0.35, duration: 0.4 }}
               style={{
-                marginTop: "3rem",
+                marginTop: "2.25rem",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.75rem",
+                width: "100%",
               }}
             >
               <button
@@ -370,11 +427,12 @@ export default function Navigation() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.5rem",
-                  padding: "0.75rem 1.25rem",
+                  padding: "0.85rem 1.25rem",
                   fontSize: "0.8rem",
                   width: "100%",
-                  maxWidth: 240,
+                  maxWidth: 260,
                   cursor: "pointer",
+                  borderRadius: "999px",
                 }}
               >
                 <FileDown size={16} />

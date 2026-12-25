@@ -269,8 +269,8 @@ export default function VizunaMockup() {
               {/* AI Insight Card */}
               <div
                 style={{
-                  background: "linear-gradient(135deg, rgba(199, 255, 79, 0.06) 0%, rgba(11, 12, 14, 0.8) 100%)",
-                  border: "1px solid rgba(199, 255, 79, 0.3)",
+                  background: "linear-gradient(135deg, rgba(245, 184, 65, 0.06) 0%, rgba(11, 12, 14, 0.8) 100%)",
+                  border: "1px solid rgba(245, 184, 65, 0.3)",
                   padding: "0.85rem 1rem",
                   position: "relative",
                 }}
@@ -351,8 +351,8 @@ export default function VizunaMockup() {
                           alignItems: "center",
                           gap: "0.65rem",
                           padding: "0.5rem 0.75rem",
-                          background: isDone ? "rgba(199, 255, 79, 0.08)" : "var(--bg-primary)",
-                          border: `1px solid ${isDone ? "rgba(199, 255, 79, 0.3)" : "var(--divider)"}`,
+                          background: isDone ? "rgba(245, 184, 65, 0.08)" : "var(--bg-primary)",
+                          border: `1px solid ${isDone ? "rgba(245, 184, 65, 0.3)" : "var(--divider)"}`,
                           cursor: "pointer",
                           transition: "all 0.2s ease",
                         }}

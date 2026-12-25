@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { experience } from "@/data/profile";
 import { Reveal, Stagger, fadeUp, fadeIn } from "../motion";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
 
 const milestones = [
   {
@@ -147,15 +148,20 @@ export default function Experience() {
             }}
           >
             {impactMetrics.map((m, idx) => (
-              <div
-                key={idx}
-                style={{
-                  background: "var(--bg-secondary)",
-                  border: "1px solid var(--divider)",
-                  padding: "1.25rem 1.5rem",
-                  position: "relative",
-                }}
-              >
+              <Tilt key={idx} maxTilt={7} perspective={900} style={{ height: "100%" }}>
+                <TiltContent
+                  style={{
+                    height: "100%",
+                    background: "var(--bg-secondary)",
+                    backdropFilter: "blur(18px)",
+                    WebkitBackdropFilter: "blur(18px)",
+                    border: "1px solid var(--divider)",
+                    borderRadius: "20px",
+                    padding: "1.25rem 1.5rem",
+                    position: "relative",
+                    boxShadow: "0 16px 40px -16px rgba(0, 0, 0, 0.6)",
+                  }}
+                >
                 <div
                   style={{
                     fontFamily: "var(--font-mono), monospace",
@@ -182,7 +188,8 @@ export default function Experience() {
                 <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
                   {m.desc}
                 </div>
-              </div>
+                </TiltContent>
+              </Tilt>
             ))}
           </div>
         </Reveal>
@@ -193,15 +200,15 @@ export default function Experience() {
             className="experience-card"
             style={{
               background: "var(--bg-secondary)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
               border: "1px solid var(--divider)",
+              borderRadius: "24px",
               padding: "clamp(1.5rem, 4vw, 3rem)",
               position: "relative",
+              boxShadow: "0 24px 64px -20px rgba(0, 0, 0, 0.7)",
             }}
           >
-            {/* Corner technical brackets */}
-            <span style={{ position: "absolute", top: -1, left: -1, width: 14, height: 14, borderTop: "2px solid var(--accent)", borderLeft: "2px solid var(--accent)" }} />
-            <span style={{ position: "absolute", bottom: -1, right: -1, width: 14, height: 14, borderBottom: "2px solid var(--accent)", borderRight: "2px solid var(--accent)" }} />
-
             {/* Header meta */}
             <div
               style={{
@@ -228,8 +235,9 @@ export default function Experience() {
                     letterSpacing: "0.15em",
                     marginBottom: "0.5rem",
                     background: "var(--accent-dim)",
-                    padding: "0.25rem 0.6rem",
-                    border: "1px solid rgba(199, 255, 79, 0.2)",
+                    padding: "0.3rem 0.75rem",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(245, 184, 65, 0.25)",
                   }}
                 >
                   <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)" }} />
@@ -287,23 +295,24 @@ export default function Experience() {
             {/* Featured Award Commendation Box */}
             <div
               style={{
-                background: "linear-gradient(135deg, rgba(199, 255, 79, 0.1) 0%, rgba(140, 169, 255, 0.05) 50%, rgba(18, 20, 24, 0.9) 100%)",
-                border: "1px solid rgba(199, 255, 79, 0.35)",
+                background: "linear-gradient(135deg, rgba(245, 184, 65, 0.12) 0%, rgba(255, 224, 138, 0.05) 50%, rgba(18, 15, 10, 0.8) 100%)",
+                border: "1px solid rgba(245, 184, 65, 0.35)",
+                borderRadius: "18px",
                 padding: "1.25rem 1.5rem",
                 marginBottom: "var(--space-md)",
                 display: "flex",
                 alignItems: "center",
                 gap: "1.25rem",
-                boxShadow: "0 10px 30px rgba(199, 255, 79, 0.05)",
+                boxShadow: "0 10px 30px rgba(245, 184, 65, 0.06)",
               }}
             >
               <div
                 style={{
                   width: 44,
                   height: 44,
-                  borderRadius: "6px",
+                  borderRadius: "12px",
                   background: "var(--accent)",
-                  color: "var(--bg-primary)",
+                  color: "#090805",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -361,12 +370,15 @@ export default function Experience() {
                       style={{
                         fontFamily: "var(--font-mono), monospace",
                         fontSize: "0.65rem",
-                        padding: "0.25rem 0.6rem",
+                        padding: "0.3rem 0.8rem",
+                        borderRadius: "999px",
                         border: "1px solid",
                         borderColor: activePillar === btn.id ? "var(--accent)" : "var(--divider)",
-                        background: activePillar === btn.id ? "var(--accent-dim)" : "transparent",
-                        color: activePillar === btn.id ? "var(--accent)" : "var(--text-muted)",
+                        background: activePillar === btn.id ? "var(--accent)" : "transparent",
+                        color: activePillar === btn.id ? "#090805" : "var(--text-secondary)",
+                        fontWeight: activePillar === btn.id ? 700 : 500,
                         cursor: "pointer",
+                        transition: "all 0.2s ease",
                       }}
                     >
                       {btn.label}
@@ -390,8 +402,9 @@ export default function Experience() {
                         display: "flex",
                         alignItems: "flex-start",
                         gap: "0.85rem",
-                        padding: "0.75rem 1rem",
-                        background: "var(--bg-primary)",
+                        padding: "0.85rem 1.1rem",
+                        borderRadius: "14px",
+                        background: "rgba(9, 8, 5, 0.55)",
                         border: "1px solid var(--divider-subtle)",
                       }}
                     >
@@ -434,8 +447,9 @@ export default function Experience() {
                   <div
                     key={idx}
                     style={{
-                      padding: "0.85rem 1rem",
-                      background: "rgba(255,255,255,0.02)",
+                      padding: "0.95rem 1.15rem",
+                      borderRadius: "16px",
+                      background: "rgba(255, 224, 138, 0.03)",
                       border: "1px solid var(--divider)",
                     }}
                   >
@@ -443,7 +457,7 @@ export default function Experience() {
                       <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "0.65rem", color: "var(--accent)" }}>
                         {m.period}
                       </span>
-                      <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "0.55rem", background: "var(--bg-primary)", padding: "1px 6px", color: "var(--text-muted)", border: "1px solid var(--divider-subtle)" }}>
+                      <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "0.55rem", background: "var(--accent-dim)", padding: "2px 8px", borderRadius: "999px", color: "var(--accent)", border: "1px solid rgba(245, 184, 65, 0.25)" }}>
                         {m.tag}
                       </span>
                     </div>

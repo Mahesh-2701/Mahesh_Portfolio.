@@ -4,7 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { recruiterFAQs } from "@/data/profile";
 import { Reveal, fadeUp, fadeIn } from "@/components/motion";
-import { ChevronDown, FileDown, MessageSquare, Sparkles, FileText } from "lucide-react";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
+import { ChevronDown, FileDown, MessageSquare, FileText } from "lucide-react";
 
 export default function RecruiterFAQ() {
   const [openId, setOpenId] = useState<string | null>("availability");
@@ -76,10 +77,12 @@ export default function RecruiterFAQ() {
                   key={faq.id}
                   style={{
                     background: isOpen ? "var(--bg-elevated)" : "var(--bg-secondary)",
+                    backdropFilter: "blur(18px)",
+                    WebkitBackdropFilter: "blur(18px)",
                     border: isOpen
-                      ? "1px solid var(--border-accent)"
-                      : "1px solid var(--border-subtle)",
-                    borderRadius: "4px",
+                      ? "1px solid rgba(245, 184, 65, 0.38)"
+                      : "1px solid var(--divider)",
+                    borderRadius: "18px",
                     overflow: "hidden",
                     transition: "border-color 0.25s ease, background 0.25s ease",
                   }}
@@ -100,7 +103,7 @@ export default function RecruiterFAQ() {
                       color: isOpen ? "var(--text-primary)" : "var(--text-secondary)",
                       cursor: "pointer",
                       textAlign: "left",
-                      fontFamily: "var(--font-display), 'Space Grotesk', sans-serif",
+                      fontFamily: "var(--font-display), 'Outfit', sans-serif",
                       fontSize: "clamp(0.95rem, 1.4vw, 1.05rem)",
                       fontWeight: 600,
                       lineHeight: 1.35,
@@ -165,40 +168,21 @@ export default function RecruiterFAQ() {
           </div>
 
           {/* Quick Hiring Summary Card */}
-          <div
-            className="fast-track-card"
-            style={{
-              background: "var(--bg-secondary)",
-              border: "1px solid var(--border-accent)",
-              borderRadius: "4px",
-              padding: "clamp(1.25rem, 2.5vw, 2rem)",
-              boxShadow: "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
-              width: "100%",
-              minWidth: 0,
-            }}
-          >
-            <div
+          <Tilt maxTilt={6} perspective={1000} style={{ width: "100%", minWidth: 0 }}>
+            <TiltContent
+              className="fast-track-card"
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.25rem 0.65rem",
-                borderRadius: "2px",
-                background: "var(--accent-dim)",
-                border: "1px solid rgba(199, 255, 79, 0.35)",
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: "0.7rem",
-                fontWeight: 600,
-                color: "var(--accent)",
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                marginBottom: "1rem",
+                background: "var(--bg-secondary)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1px solid rgba(245, 184, 65, 0.28)",
+                borderRadius: "24px",
+                padding: "clamp(1.25rem, 2.5vw, 2rem)",
+                boxShadow: "0 20px 56px -18px rgba(0, 0, 0, 0.65)",
+                width: "100%",
+                minWidth: 0,
               }}
             >
-              <Sparkles size={12} />
-              Fast-Track Profile
-            </div>
-
             <h3
               className="font-display"
               style={{
@@ -241,7 +225,7 @@ export default function RecruiterFAQ() {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.3rem", fontSize: "0.8rem" }}>
                 <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>Location:</span>
-                <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>Madurai (Open to Relocate)</span>
+                <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>India (Open to Relocate)</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.3rem", fontSize: "0.8rem" }}>
                 <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>Core Stack:</span>
@@ -275,7 +259,7 @@ export default function RecruiterFAQ() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "0.5rem" }}>
                 <a
                   href="/Mahesh_Resume.pdf"
-                  download="Mahesh_Resume.pdf"
+                  download="Mahesh's Resume.pdf"
                   className="btn-secondary"
                   style={{
                     justifyContent: "center",
@@ -307,7 +291,8 @@ export default function RecruiterFAQ() {
                 </a>
               </div>
             </div>
-          </div>
+            </TiltContent>
+          </Tilt>
         </div>
       </div>
     </section>

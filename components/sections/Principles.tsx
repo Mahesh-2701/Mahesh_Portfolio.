@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { principles } from "@/data/profile";
 import { Reveal, Stagger, fadeUp, fadeIn } from "../motion";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
 import { Compass } from "lucide-react";
 
 export default function Principles() {
@@ -69,33 +70,36 @@ export default function Principles() {
           className="principles-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
             gap: "1.5rem",
           }}
         >
           {principles.map((item, i) => (
             <Reveal key={item.index} variants={fadeUp} delay={0.15 + i * 0.08}>
-              <div
-                style={{
-                  background: "var(--bg-secondary)",
-                  border: "1px solid var(--divider)",
-                  padding: "clamp(1.5rem, 3vw, 2.25rem)",
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  position: "relative",
-                  transition: "transform 0.3s ease, border-color 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--accent)";
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--divider)";
-                  e.currentTarget.style.transform = "translateY(0px)";
-                }}
-              >
+              <Tilt maxTilt={7} perspective={950} style={{ height: "100%" }}>
+                <TiltContent
+                  style={{
+                    background: "var(--bg-secondary)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    border: "1px solid var(--divider)",
+                    borderRadius: "24px",
+                    padding: "clamp(1.5rem, 3vw, 2.25rem)",
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    position: "relative",
+                    boxShadow: "0 18px 48px -18px rgba(0, 0, 0, 0.65)",
+                    transition: "border-color 0.3s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "var(--divider)";
+                  }}
+                >
                 {/* Top numeral */}
                 <div>
                   <div
@@ -173,7 +177,8 @@ export default function Principles() {
                     Rule 0{i + 1}
                   </span>
                 </div>
-              </div>
+                </TiltContent>
+              </Tilt>
             </Reveal>
           ))}
         </div>

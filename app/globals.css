@@ -2,17 +2,20 @@
 
 /* ─── Design Tokens ─── */
 :root {
-  --bg-primary: #0B0C0E;
-  --bg-secondary: #121417;
-  --bg-tertiary: #181B20;
-  --text-primary: #F2F0E9;
-  --text-secondary: #9A9DA3;
-  --text-muted: #6B6F76;
-  --accent: #C7FF4F;
-  --accent-dim: rgba(199, 255, 79, 0.15);
-  --accent-secondary: #8CA9FF;
-  --divider: #292D32;
-  --divider-subtle: #1E2126;
+  --bg-primary: #090805;
+  --bg-secondary: rgba(16, 13, 8, 0.76);
+  --bg-tertiary: rgba(26, 21, 13, 0.84);
+  --bg-elevated: rgba(34, 28, 18, 0.9);
+  --text-primary: #FFFDF7;
+  --text-secondary: #EAE0CC;
+  --text-muted: #B8AA92;
+  --accent: #F5B841;
+  --accent-dim: rgba(245, 184, 65, 0.16);
+  --accent-secondary: #FFE08A;
+  --divider: rgba(245, 184, 65, 0.22);
+  --divider-subtle: rgba(245, 184, 65, 0.12);
+  --border-accent: rgba(245, 184, 65, 0.42);
+  --border-subtle: rgba(245, 184, 65, 0.14);
 
   /* Typography Scale — fluid */
   --fs-hero: clamp(3rem, 8vw, 7.5rem);
@@ -68,7 +71,7 @@ html {
 }
 
 body {
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -80,19 +83,43 @@ body {
 
 /* ─── Typography ─── */
 .font-display {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: var(--font-display), 'Sora', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.text-gradient-gold {
+  background: linear-gradient(
+    110deg,
+    #F5B841 0%,
+    #FFF0C2 32%,
+    #FFE08A 55%,
+    #F5B841 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4.5s linear infinite;
+}
+
 .font-mono {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-family: var(--font-mono), 'JetBrains Mono', 'Fira Code', monospace;
   font-weight: 400;
 }
 
 .font-body {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: var(--font-body), 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 /* ─── Section Index Labels ─── */
@@ -153,20 +180,21 @@ body {
 
 /* ─── Tech Tags ─── */
 .tech-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
   font-size: var(--fs-mono);
   color: var(--accent);
   background: var(--accent-dim);
-  padding: 0.25em 0.75em;
-  border: 1px solid rgba(199, 255, 79, 0.15);
+  padding: 0.3em 0.85em;
+  border: 1px solid rgba(245, 184, 65, 0.22);
+  border-radius: 999px;
   letter-spacing: 0.02em;
   white-space: nowrap;
   transition: all var(--duration-fast) ease;
 }
 
 .tech-tag:hover {
-  background: rgba(199, 255, 79, 0.25);
-  border-color: rgba(199, 255, 79, 0.35);
+  background: rgba(245, 184, 65, 0.25);
+  border-color: rgba(245, 184, 65, 0.4);
 }
 
 /* ─── Buttons ─── */
@@ -174,15 +202,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display), 'Sora', sans-serif;
   font-size: var(--fs-small);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bg-primary);
+  color: #090805;
   background: var(--accent);
   padding: 0.875rem 2rem;
   border: none;
+  border-radius: 999px;
   cursor: pointer;
   transition: all var(--duration-normal) var(--ease-out-expo);
   text-decoration: none;
@@ -205,7 +234,7 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(199, 255, 79, 0.2);
+  box-shadow: 0 8px 32px rgba(245, 184, 65, 0.28);
 }
 
 .btn-primary:focus-visible {
@@ -217,7 +246,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display), 'Sora', sans-serif;
   font-size: var(--fs-small);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -226,6 +255,7 @@ body {
   background: transparent;
   padding: 0.875rem 2rem;
   border: 1px solid var(--divider);
+  border-radius: 999px;
   cursor: pointer;
   transition: all var(--duration-normal) var(--ease-out-expo);
   text-decoration: none;
@@ -298,7 +328,7 @@ body {
 
 /* ─── Selection ─── */
 ::selection {
-  background: rgba(199, 255, 79, 0.25);
+  background: rgba(245, 184, 65, 0.28);
   color: var(--text-primary);
 }
 
@@ -336,7 +366,7 @@ body {
 .nav-mobile-toggle {
   display: none !important;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .nav-desktop {
     display: none !important;
   }
@@ -459,7 +489,6 @@ body {
     order: 1 !important;
     border-right: none !important;
     border-left: none !important;
-    border-bottom: 1px solid var(--divider) !important;
   }
   .project-grid > div:last-child {
     order: 2 !important;
@@ -474,9 +503,10 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  padding: 0.75rem;
-  background: var(--bg-primary);
-  border: 1px solid var(--divider);
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(9, 8, 5, 0.45);
+  border: 1px solid var(--divider-subtle);
 }
 @media (max-width: 640px) {
   .project-metrics-grid {

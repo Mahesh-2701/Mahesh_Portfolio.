@@ -5,10 +5,11 @@ import { useRef, type ReactNode } from "react";
 
 /* ─── Animation Variants ─── */
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
   },
 };

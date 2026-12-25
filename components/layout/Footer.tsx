@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
+import SocialIconButton, {
+  GithubBrandIcon,
+  LinkedinBrandIcon,
+} from "../ui/SocialIconButton";
+import ShinyText from "../ui/ShinyText";
 
 export default function Footer() {
-  const [year, setYear] = useState(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = 2026;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -18,8 +18,11 @@ export default function Footer() {
   return (
     <footer
       style={{
-        borderTop: "1px solid var(--divider)",
-        background: "var(--bg-secondary)",
+        borderTop: "1px solid rgba(245, 184, 65, 0.16)",
+        background:
+          "linear-gradient(to bottom, rgba(9, 8, 5, 0.45) 0%, rgba(9, 8, 5, 0.85) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
         padding: "var(--space-xl) 0 var(--space-lg) 0",
         position: "relative",
       }}
@@ -54,15 +57,17 @@ export default function Footer() {
                 marginBottom: "0.75rem",
               }}
             >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  background: "var(--accent)",
-                  display: "inline-block",
-                }}
+              <ShinyText
+                text="Mahesh.dev"
+                color="#F5B841"
+                shineColor="#FFFDF7"
+                speed={2.2}
+                delay={1}
+                shineWidth={45}
+                softness={0.85}
+                glow={0.35}
+                trigger="loop"
               />
-              MAHESH<span style={{ color: "var(--accent)" }}>.DEV</span>
             </a>
 
             <p
@@ -70,35 +75,11 @@ export default function Footer() {
                 fontSize: "var(--fs-small)",
                 color: "var(--text-secondary)",
                 lineHeight: 1.7,
-                marginBottom: "1.25rem",
+                marginBottom: "0.5rem",
               }}
             >
-              Full Stack Developer & AI Engineering specialist based in Madurai, India. Crafting robust backend APIs, dynamic web frontends, and intelligent workflow systems.
+              Full Stack Developer & AI Engineering specialist based in India. Crafting robust backend APIs, dynamic web frontends, and intelligent workflow systems.
             </p>
-
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: "0.65rem",
-                color: "var(--accent)",
-                padding: "0.3rem 0.6rem",
-                background: "var(--accent-dim)",
-                border: "1px solid rgba(199, 255, 79, 0.2)",
-              }}
-            >
-              <span
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "var(--accent)",
-                }}
-              />
-              System Status: All Services Operational
-            </div>
           </div>
 
           {/* Quick navigation */}
@@ -106,8 +87,8 @@ export default function Footer() {
             <div
               style={{
                 fontFamily: "var(--font-mono), monospace",
-                fontSize: "0.65rem",
-                color: "var(--text-muted)",
+                fontSize: "0.68rem",
+                color: "var(--accent)",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 marginBottom: "1rem",
@@ -156,19 +137,19 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Channels & Coordinates */}
+          {/* Channels & Location */}
           <div>
             <div
               style={{
                 fontFamily: "var(--font-mono), monospace",
-                fontSize: "0.65rem",
-                color: "var(--text-muted)",
+                fontSize: "0.68rem",
+                color: "var(--accent)",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 marginBottom: "1rem",
               }}
             >
-              Coordinates
+              Location
             </div>
             <div
               style={{
@@ -180,8 +161,7 @@ export default function Footer() {
                 color: "var(--text-secondary)",
               }}
             >
-              <div>Madurai, TN, India</div>
-              <div>09.94° N, 78.12° E</div>
+              <div>India</div>
               <div>UTC +05:30 (IST)</div>
               <div style={{ marginTop: "0.5rem" }}>
                 <a
@@ -219,7 +199,7 @@ export default function Footer() {
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
             <a
               href="/Mahesh_Resume.pdf"
-              download="Mahesh_Resume.pdf"
+              download="Mahesh's Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => {
@@ -238,38 +218,31 @@ export default function Footer() {
             >
               Resume (PDF) ↗
             </a>
-            <span>•</span>
-            <span>Built with Next.js 16, TypeScript & Framer Motion</span>
           </div>
 
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll back to top"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              background: "var(--bg-primary)",
-              border: "1px solid var(--divider)",
-              color: "var(--text-secondary)",
-              fontFamily: "var(--font-mono), monospace",
-              fontSize: "0.7rem",
-              padding: "0.4rem 0.75rem",
-              cursor: "pointer",
-              transition: "all 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--accent)";
-              e.currentTarget.style.color = "var(--accent)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--divider)";
-              e.currentTarget.style.color = "var(--text-secondary)";
-            }}
-          >
-            <span>Top</span>
-            <ArrowUp size={12} />
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <SocialIconButton
+              href="https://github.com/Mahesh-2701"
+              label="GitHub"
+              icon={<GithubBrandIcon size={16} />}
+            />
+            <SocialIconButton
+              href="https://linkedin.com/in/mahesh-v27"
+              label="LinkedIn"
+              icon={<LinkedinBrandIcon size={16} />}
+            />
+            <SocialIconButton
+              href={`mailto:${profile.email}`}
+              external={false}
+              label="Email"
+              icon={<Mail size={16} />}
+            />
+            <SocialIconButton
+              onClick={scrollToTop}
+              label="Scroll back to top"
+              icon={<ArrowUp size={16} />}
+            />
+          </div>
         </div>
       </div>
     </footer>

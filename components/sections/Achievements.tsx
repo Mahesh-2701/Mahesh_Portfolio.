@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
 import { motion } from "framer-motion";
 import { achievements } from "@/data/profile";
 import { Reveal, fadeUp, staggerContainer, fadeIn } from "@/components/motion";
@@ -93,7 +94,7 @@ export default function Achievements() {
                 alignItems: "center",
                 gap: "0.5rem",
                 fontSize: "0.8rem",
-                borderColor: "rgba(199, 255, 79, 0.4)",
+                borderColor: "rgba(245, 184, 65, 0.4)",
                 color: "var(--accent)",
                 cursor: "pointer",
               }}
@@ -120,23 +121,30 @@ export default function Achievements() {
                 key={item.id}
                 variants={fadeUp}
                 onMouseEnter={() => setActiveCard(item.id)}
-                style={{
-                  background: isSelected ? "var(--bg-elevated)" : "var(--bg-secondary)",
-                  border: isSelected
-                    ? "1px solid var(--border-accent)"
-                    : "1px solid var(--border-subtle)",
-                  borderRadius: "4px",
-                  padding: "clamp(1.25rem, 2.5vw, 1.75rem)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                  position: "relative",
-                  boxShadow: isSelected
-                    ? "0 10px 30px -10px rgba(199, 255, 79, 0.08)"
-                    : "none",
-                }}
+                style={{ height: "100%" }}
               >
+                <Tilt maxTilt={7} perspective={950} style={{ height: "100%" }}>
+                  <TiltContent
+                    style={{
+                      height: "100%",
+                      background: isSelected ? "var(--bg-elevated)" : "var(--bg-secondary)",
+                      backdropFilter: "blur(20px)",
+                      WebkitBackdropFilter: "blur(20px)",
+                      border: isSelected
+                        ? "1px solid rgba(245, 184, 65, 0.4)"
+                        : "1px solid var(--divider)",
+                      borderRadius: "22px",
+                      padding: "clamp(1.25rem, 2.5vw, 1.75rem)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+                      position: "relative",
+                      boxShadow: isSelected
+                        ? "0 18px 44px -12px rgba(245, 184, 65, 0.14)"
+                        : "0 14px 36px -16px rgba(0, 0, 0, 0.6)",
+                    }}
+                  >
                 {/* Top Badge & Date */}
                 <div>
                   <div
@@ -154,10 +162,10 @@ export default function Achievements() {
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "0.45rem",
-                        padding: "0.25rem 0.65rem",
-                        borderRadius: "2px",
+                        padding: "0.28rem 0.75rem",
+                        borderRadius: "999px",
                         background: "var(--accent-dim)",
-                        border: "1px solid rgba(199, 255, 79, 0.35)",
+                        border: "1px solid rgba(245, 184, 65, 0.35)",
                         fontFamily: "var(--font-mono), monospace",
                         fontSize: "0.7rem",
                         fontWeight: 600,
@@ -308,6 +316,8 @@ export default function Achievements() {
                     ))}
                   </div>
                 </div>
+                  </TiltContent>
+                </Tilt>
               </motion.div>
             );
           })}

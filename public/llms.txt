@@ -1,0 +1,46 @@
+# MAHESH.dev — Full Stack Developer & AI Engineer
+
+> Official portfolio of Mahesh, a Full Stack Developer & AI Engineering Specialist based in India, currently building production web applications and Agentic AI workflows at Dot Com Infoway.
+
+## Contact & Links
+- **Website:** https://mahesh-portfolio-snowy-zeta.vercel.app/
+- **Email:** maheshmdu27@gmail.com
+- **Phone:** +91 6379854894
+- **GitHub:** https://github.com/Mahesh-2701
+- **LinkedIn:** https://linkedin.com/in/mahesh-v27
+- **Resume (PDF):** https://mahesh-portfolio-snowy-zeta.vercel.app/Mahesh_Resume.pdf
+
+## Professional Summary
+Full Stack Developer with more than 1 year of experience building web applications using React.js, Next.js, TypeScript, Node.js, and Python. Experienced in Agentic AI, LLM integration, Retrieval-Augmented Generation (RAG), REST APIs, database management, and cloud deployment, with a focus on reliable backend services, AI-powered workflows, and maintainable application architecture.
+
+## Experience
+- **Dot Com Infoway** — Full Stack Developer (Oct 2025 – Present, India)
+  - Develop full-stack application features using React.js, Next.js, TypeScript, and Node.js.
+  - Integrate LLM-powered and Agentic AI workflows into application features.
+  - Implement backend functionality using Supabase, PostgreSQL, and Edge Functions.
+  - Contribute to production applications including 916 Matrix, 916 Magic, and Vizuna.
+  - Support application deployment and server troubleshooting on AWS EC2.
+  - **Honors:** Best Employee of the Month Award (April 2026).
+
+## Selected Projects
+1. **916 Matrix — AI Video Studio** (https://matrix.916studio.in/)
+   - AI video generation platform using TypeScript, Vue 3, Next.js, Express 5, PostgreSQL, S3-compatible storage, and FFmpeg.
+   - AI media workflows: Text-to-Video, Image-to-Video, Text-to-Image, video upscaling, voice generation, credit ledger, and React/Express admin CMS.
+2. **Vizuna — AI-Powered Self-Improvement Platform** (https://vizuna.com/)
+   - Contextual AI workplace coaching and self-improvement platform built with Next.js, TypeScript, Supabase, Edge Functions, and PostgreSQL RLS across Web, iOS, and Android.
+3. **916 Magic — Multilingual OTT Streaming Platform** (https://www.magic.916studio.in/)
+   - High-throughput OTT streaming platform built with NestJS and PostgreSQL supporting multilingual audio tracks, multiple video formats, and low-latency playback.
+4. **CraveCart — AI-Powered Food Discovery & Ordering Platform** (https://cravecart-frontend-phi.vercel.app/)
+   - Personal project built with React.js, Node.js, MongoDB, WebSockets, map-based location discovery, and a RAG-based AI chatbot grounded in live database records.
+
+## Technical Skills
+- **Languages:** JavaScript, TypeScript, Python, SQL, HTML, CSS
+- **Frontend:** React.js, Next.js, Tailwind CSS, Vue 3
+- **Backend & APIs:** Node.js, NestJS, FastAPI, Express 5, REST APIs, WebSockets
+- **AI Engineering:** Generative AI, LLMs, Agentic AI, RAG, LangChain, Embeddings, Vector Search, Tool Calling, MCP
+- **Databases:** PostgreSQL, MySQL, MongoDB, Redis, Supabase, Row-Level Security (RLS)
+- **Cloud & Infrastructure:** AWS EC2, AWS S3, Docker, CDN, Kafka, Supabase Edge Functions
+- **Tools:** Git, GitHub, Cursor, n8n, Hermes Agent, OpenClaw
+
+## Education
+- **The Madura College** — B.Sc. Computer Science (2022 – 2025)

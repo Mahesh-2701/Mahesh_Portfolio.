@@ -1,7 +1,36 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#0B0C0E"/>
-  <rect x="1" y="1" width="30" height="30" rx="7" stroke="#292D32" stroke-width="1.5"/>
-  <path d="M7 23V9L13.5 17.5L16 14.5L18.5 17.5L25 9V23" stroke="#F2F0E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="25" cy="23" r="2" fill="#C7FF4F"/>
-  <circle cx="7" cy="9" r="1.5" fill="#8CA9FF"/>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="obsidianGlow" cx="50%" cy="18%" r="75%">
+      <stop offset="0%" stop-color="#3A280B"/>
+      <stop offset="48%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#090805"/>
+    </radialGradient>
+    <linearGradient id="goldBorder" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE08A" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#F5B841" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8C6214" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="goldMonogram" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="45%" stop-color="#FFE08A"/>
+      <stop offset="100%" stop-color="#F5B841"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Rounded Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#obsidianGlow)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#goldBorder)" stroke-width="2"/>
+
+  <!-- Geometric M Monogram -->
+  <path
+    d="M16 45V19L32 34L48 19V45"
+    stroke="url(#goldMonogram)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Glowing .dev Dot Accent -->
+  <circle cx="51" cy="45" r="3.5" fill="#F5B841"/>
+  <circle cx="51" cy="45" r="6" fill="#F5B841" fill-opacity="0.22"/>
 </svg>

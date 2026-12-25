@@ -1,7 +1,7 @@
 export const profile = {
   name: "Mahesh",
   title: "Full Stack Developer | AI Engineering",
-  location: "Madurai, Tamil Nadu, India",
+  location: "India",
   email: "maheshmdu27@gmail.com",
   phone: "+91 6379854894",
   linkedin: "https://linkedin.com/in/mahesh-v27",
@@ -30,14 +30,57 @@ export interface Project {
   websiteUrl?: string;
   githubUrl?: string;
   websiteLabel?: string;
+  previewImage?: string;
+  allowLiveEmbed?: boolean;
   ctaText: string;
   ctaDisabled?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    id: "vizuna",
+    id: "916-matrix",
     index: "01",
+    title: "916 Matrix",
+    subtitle: "AI Video Studio & Multi-Modal Media Generation Platform",
+    category: "professional",
+    role: "Full Stack & AI Engineer",
+    badge: "AI Video Studio",
+    description:
+      "An AI video generation platform powering Text-to-Video, Image-to-Video, Text-to-Image, video upscaling, and voice generation workflows with credit management, generation tracking, and an admin CMS.",
+    contributions: [
+      "Contributed to an AI video generation platform using TypeScript, Vue 3, Next.js, Express 5, PostgreSQL, and S3-compatible storage.",
+      "Worked on AI media workflows including Text-to-Video, Image-to-Video, Text-to-Image, video upscaling, and voice generation, with credit management and generation tracking.",
+      "Developed React and Express-based admin CMS features for model pricing, credit controls, and support tickets; worked with FFmpeg video processing.",
+    ],
+    technologies: [
+      "TypeScript",
+      "Vue 3",
+      "Next.js",
+      "Express 5",
+      "PostgreSQL",
+      "S3 Storage",
+      "FFmpeg",
+    ],
+    metrics: [
+      { label: "AI Workflows", value: "T2V • I2V • T2I • Voice" },
+      { label: "Media Engine", value: "FFmpeg + S3" },
+      { label: "Stack", value: "Next.js • Vue 3 • Express 5" },
+    ],
+    architectureHighlights: [
+      "Multi-modal AI media pipeline orchestrating Text-to-Video, Image-to-Video, upscaling, and voice synthesis",
+      "Credit management ledger and real-time generation tracking backed by PostgreSQL",
+      "React and Express 5 admin CMS for dynamic model pricing, credit controls, and support tickets",
+      "FFmpeg video processing and S3-compatible object storage for scalable media asset delivery",
+    ],
+    websiteUrl: "https://matrix.916studio.in/",
+    websiteLabel: "matrix.916studio.in",
+    previewImage: "/projects/916-matrix.jpg",
+    allowLiveEmbed: false,
+    ctaText: "Visit 916 Matrix",
+  },
+  {
+    id: "vizuna",
+    index: "02",
     title: "Vizuna",
     subtitle: "AI-Powered Self-Improvement & Workplace Coaching Platform",
     category: "professional",
@@ -49,7 +92,7 @@ export const projects: Project[] = [
       "Contribute to core application features using Next.js, TypeScript, and Tailwind CSS.",
       "Integrate Supabase and Supabase Edge Functions with LLM services and backend APIs.",
       "Engineer contextual AI workflows that convert qualitative reflections into actionable insights.",
-      "Coordinate AI-enabled workflows across web and mobile experiences for iOS and Android.",
+      "Support AI-enabled application workflows across web and mobile experiences for iOS and Android.",
     ],
     technologies: [
       "Next.js",
@@ -65,30 +108,31 @@ export const projects: Project[] = [
       { label: "AI Pipeline", value: "Contextual Workflows" },
     ],
     architectureHighlights: [
-      "Client UI (Next.js 15) with responsive reactive reflection stages",
+      "Client UI (Next.js) with responsive reactive reflection stages",
       "Supabase Edge Functions acting as low-latency gateway to LLM endpoints",
       "Row-Level Security (RLS) policies enforcing multi-tenant reflection privacy",
       "Synchronous vector & state management between mobile and web clients",
     ],
     websiteUrl: "https://vizuna.com/",
     websiteLabel: "vizuna.com",
+    previewImage: "/projects/vizuna.jpg",
+    allowLiveEmbed: false,
     ctaText: "Visit Vizuna",
   },
   {
-    id: "thirai-flix",
-    index: "02",
-    title: "Thirai Flix",
+    id: "916-magic",
+    index: "03",
+    title: "916 Magic",
     subtitle: "Multilingual OTT Streaming & Video Asset Distribution Platform",
     category: "professional",
     role: "Backend & Streaming Engineer",
     badge: "High-Throughput OTT",
     description:
-      "A specialized OTT streaming platform architected for multilingual content distribution, delivering synchronized multi-track audio and adaptive bitrate video playback across regional audiences.",
+      "An OTT streaming platform architected for multilingual content distribution, delivering synchronized multi-track audio and multiple video formats with low-latency playback.",
     contributions: [
-      "Develop high-performance backend microservices with NestJS and PostgreSQL.",
-      "Architect complex video catalog metadata schema supporting multilingual audio tracks and multiple video resolutions (4K UHD to 480p).",
-      "Build optimized RESTful streaming endpoints for low-latency playback initialization.",
-      "Support mobile client integration and database query optimization for high concurrent viewer traffic.",
+      "Develop an OTT streaming platform using NestJS and PostgreSQL to support video content management and streaming-related backend services.",
+      "Build backend APIs for managing video metadata, multilingual audio tracks, and multiple video formats to support flexible playback experiences.",
+      "Focus on low-latency video playback through efficient API design, database queries, and integration with video delivery and streaming workflows.",
     ],
     technologies: [
       "NestJS",
@@ -96,37 +140,39 @@ export const projects: Project[] = [
       "Video Streaming",
       "REST APIs",
       "Node.js",
-      "Mobile Frontend",
+      "TypeScript",
     ],
     metrics: [
-      { label: "Audio Tracks", value: "5 Languages" },
-      { label: "Quality Formats", value: "4K UHD to 480p" },
+      { label: "Audio Tracks", value: "Multilingual" },
+      { label: "Playback", value: "Low-Latency Adaptive" },
       { label: "Backend Core", value: "NestJS / Postgres" },
     ],
     architectureHighlights: [
       "Modular NestJS microservice handling video metadata, manifests, and entitlements",
       "PostgreSQL schema with composite indexing for sub-10ms catalog search queries",
-      "Dynamic audio-stream track switching without playback pipeline interrupts",
-      "Asset validation pipelines for multi-bitrate HLS and Dash transcoding manifests",
+      "Dynamic multilingual audio-stream track switching without playback interrupts",
+      "Multi-format video delivery and streaming workflow integration",
     ],
-    websiteLabel: "ThiraiFlix.in",
-    ctaText: "Explore Architecture",
+    websiteUrl: "https://www.magic.916studio.in/",
+    websiteLabel: "magic.916studio.in",
+    previewImage: "/projects/916-magic.jpg",
+    ctaText: "Visit 916 Magic",
   },
   {
     id: "food-discovery",
-    index: "03",
+    index: "04",
     title: "AI-Powered Food Discovery & Ordering",
     subtitle: "Smart Geo-Spatial Restaurant Discovery with RAG Assistant",
     category: "personal",
     role: "Full Stack Architect",
     badge: "AI RAG & Realtime",
     description:
-      "An intelligent food discovery and ordering ecosystem combining geo-spatial restaurant search, real-time WebSocket order tracking, and a database-aware RAG conversational assistant.",
+      "A food discovery and ordering application with AI-driven recommendations for popular local dishes and budget-conscious choices, real-time WebSockets, map-based discovery, and a RAG chatbot.",
     contributions: [
-      "Constructed full-stack architecture using React.js, Node.js, Express, and MongoDB.",
-      "Designed a Retrieval-Augmented Generation (RAG) assistant that queries real-time database menus and live order history.",
-      "Integrated WebSockets to provide bi-directional, real-time live order updates without polling.",
-      "Implemented location-based geo-queries for radius-based restaurant discovery and budget-conscious dining.",
+      "Build a food discovery and ordering application with AI-driven recommendations for popular local dishes and budget-conscious food choices.",
+      "Develop frontend and backend functionality using React.js, Node.js, and MongoDB, with WebSockets for real-time communication.",
+      "Integrate a RAG-based AI chatbot that retrieves current database records to answer questions about company information and order status.",
+      "Integrate map-based location services to support nearby restaurant discovery and location-aware recommendations.",
     ],
     technologies: [
       "React.js",
@@ -134,21 +180,23 @@ export const projects: Project[] = [
       "MongoDB",
       "WebSockets",
       "RAG Architecture",
-      "Geo-Spatial Maps",
+      "Location Maps",
     ],
     metrics: [
-      { label: "AI Architecture", value: "RAG + DB Tool Calling" },
+      { label: "AI Architecture", value: "RAG + Live DB" },
       { label: "Realtime Sync", value: "WebSockets" },
-      { label: "Discovery", value: "Geo-Spatial Radius" },
+      { label: "Discovery", value: "Map-Based Radius" },
     ],
     architectureHighlights: [
       "Context-aware RAG chatbot grounding LLM answers in live MongoDB order and menu records",
       "Full-duplex WebSocket server dispatching instant order preparation status changes",
-      "2dsphere geo-indexing for low-latency location-aware dining spot lookups",
-      "Interactive client budgeting engine filtering local dishes dynamically",
+      "Map-based geo-indexing for low-latency nearby restaurant discovery",
+      "AI-driven recommendation engine for popular local dishes and budget-conscious dining",
     ],
-    ctaText: "View Code on GitHub",
-    ctaDisabled: true,
+    websiteUrl: "https://cravecart-frontend-phi.vercel.app/",
+    websiteLabel: "CraveCart.in",
+    previewImage: "/projects/cravecart.jpg",
+    ctaText: "Visit CraveCart",
   },
 ];
 
@@ -171,7 +219,7 @@ export const experience: ExperienceItem[] = [
       "Develop full-stack features using React.js, Next.js, TypeScript, and Node.js.",
       "Integrate LLM-powered and Agentic AI workflows with backend APIs.",
       "Implement backend functionality using Supabase, PostgreSQL, and Edge Functions.",
-      "Contribute to Vizuna's contextual AI-powered self-improvement workflows.",
+      "Contribute to multiple production applications, including 916 Matrix, 916 Magic, and Vizuna, developing full-stack features, backend services, and AI-powered workflows across diverse products.",
       "Support AWS EC2 deployment, server troubleshooting, API integration, and debugging.",
     ],
     achievement: "Best Employee of the Month — April 2026",
@@ -364,7 +412,7 @@ export const recruiterFAQs: FAQItem[] = [
     id: "location",
     question: "What are your location and relocation preferences?",
     answer:
-      "I am based in Madurai, Tamil Nadu, India. I am highly comfortable and experienced with remote-first collaboration across timezones, open to hybrid setups, and receptive to relocation for high-conviction engineering roles in major tech hubs.",
+      "I am based in India. I am highly comfortable and experienced with remote-first collaboration across timezones, open to hybrid setups, and receptive to relocation for high-conviction engineering roles in major tech hubs.",
     category: "availability",
   },
   {

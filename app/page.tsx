@@ -12,48 +12,73 @@ import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 import InteractiveConsole from "@/components/ui/InteractiveConsole";
 import ResumeModal from "@/components/ui/ResumeModal";
+import PortfolioBackground from "@/components/ui/PortfolioBackground";
+import SplashCursor from "@/components/ui/SplashCursor";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent-dim)] selection:text-[var(--accent)]">
-      {/* Fixed Header Navigation */}
-      <Navigation />
+    <div className="relative min-h-screen text-[var(--text-primary)] selection:bg-[var(--accent-dim)] selection:text-[var(--accent)]">
+      {/* Full-Portfolio Animated WebGL ParticleRays Background */}
+      <PortfolioBackground />
 
-      {/* Main Content Area */}
-      <main id="main-content">
-        {/* 1. Hero Overview */}
-        <Hero />
+      {/* Golden Fluid SplashCursor Effect */}
+      <SplashCursor
+        rainbow={false}
+        colors={["#F5B841", "#FFE08A", "#FFC857", "#FFF0C2"]}
+        intensity={0.55}
+        size={0.85}
+        force={1}
+        swirl={3}
+        trail={0.75}
+        glow={0.25}
+        quality="medium"
+        clickSplash={true}
+        intro={false}
+        theme="dark"
+        zIndex={5}
+      />
 
-        {/* 2. Skills Section (Technical Stack) */}
-        <Skills />
+      {/* Foreground Content Layer */}
+      <div className="relative z-10">
+        {/* Fixed Header Navigation */}
+        <Navigation />
 
-        {/* 3. Selected Projects with interactive mockups */}
-        <Projects />
+        {/* Main Content Area */}
+        <main id="main-content">
+          {/* 1. Hero Overview */}
+          <Hero />
 
-        {/* 4. About & Systems Architecture */}
-        <About />
+          {/* 2. Skills Section (Technical Stack) */}
+          <Skills />
 
-        {/* 5. Production Experience */}
-        <Experience />
+          {/* 3. Selected Projects with interactive mockups */}
+          <Projects />
 
-        {/* 6. Verified Honors & Agentic Automations */}
-        <Achievements />
+          {/* 4. About & Systems Architecture */}
+          <About />
 
-        {/* 7. Principles & Philosophy */}
-        <Principles />
+          {/* 5. Production Experience */}
+          <Experience />
 
-        {/* 8. Academic Foundation */}
-        <Education />
+          {/* 6. Verified Honors & Agentic Automations */}
+          <Achievements />
 
-        {/* 9. Recruiter & Founder FAQ ("Working with Mahesh") */}
-        <RecruiterFAQ />
+          {/* 7. Principles & Philosophy */}
+          <Principles />
 
-        {/* 10. Contact & Connect */}
-        <Contact />
-      </main>
+          {/* 8. Academic Foundation */}
+          <Education />
 
-      {/* Engineering Footer */}
-      <Footer />
+          {/* 9. Recruiter & Founder FAQ ("Working with Mahesh") */}
+          <RecruiterFAQ />
+
+          {/* 10. Contact & Connect */}
+          <Contact />
+        </main>
+
+        {/* Engineering Footer */}
+        <Footer />
+      </div>
 
       {/* Interactive In-Page Resume PDF Viewer Modal */}
       <ResumeModal />

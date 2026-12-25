@@ -1,0 +1,52 @@
+/*
+ * From Uiverse.io by EmmaxPlay - https://uiverse.io/EmmaxPlay/curvy-stingray-36
+ * MIT License, Copyright (c) EmmaxPlay
+ */
+
+.uiverse-window-card {
+  width: 100%;
+  max-width: 190px;
+  min-height: 254px;
+  margin: 0 auto;
+  background-color: #011522;
+  border-radius: 8px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.uiverse-window-card__tools {
+  display: flex;
+  align-items: center;
+  padding: 9px;
+}
+
+.uiverse-window-card__circle {
+  padding: 0 4px;
+}
+
+.uiverse-window-card__dot {
+  display: inline-block;
+  align-items: center;
+  width: 10px;
+  height: 10px;
+  padding: 1px;
+  border-radius: 50%;
+}
+
+.uiverse-window-card__dot--red {
+  background-color: #ff605c;
+}
+
+.uiverse-window-card__dot--yellow {
+  background-color: #ffbd44;
+}
+
+.uiverse-window-card__dot--green {
+  background-color: #00ca4e;
+}
+
+.uiverse-window-card__content {
+  flex: 1;
+  padding: 0 12px 12px;
+}

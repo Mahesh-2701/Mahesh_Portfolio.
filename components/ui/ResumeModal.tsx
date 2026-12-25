@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileDown, ExternalLink, X, FileText, ShieldCheck, Eye } from "lucide-react";
+import { FileDown, ExternalLink, X, FileText, ShieldCheck, Eye, Check } from "lucide-react";
 
 interface ResumeModalProps {
   isOpen?: boolean;
@@ -14,6 +14,22 @@ export default function ResumeModal({
   onClose: controlledOnClose,
 }: ResumeModalProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
+  const [downloadState, setDownloadState] = useState<"idle" | "downloading" | "done">("idle");
+
+  const triggerAnimatedDownload = useCallback(() => {
+    setDownloadState("downloading");
+    const link = document.createElement("a");
+    link.href = "/Mahesh_Resume.pdf";
+    link.download = "Mahesh's Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      setDownloadState("done");
+      setTimeout(() => setDownloadState("idle"), 1800);
+    }, 550);
+  }, []);
 
   const isControlled = controlledIsOpen !== undefined;
   const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
@@ -78,19 +94,21 @@ export default function ResumeModal({
           aria-label="Resume PDF Preview Modal"
         >
           <motion.div
-            initial={{ scale: 0.96, opacity: 0, y: 15 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.96, opacity: 0, y: 10 }}
-            transition={{ type: "spring", stiffness: 350, damping: 28 }}
+            initial={{ scale: 0.94, opacity: 0, y: 18, filter: "blur(8px)" }}
+            animate={{ scale: 1, opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ scale: 0.95, opacity: 0, y: 12, filter: "blur(6px)" }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
               maxWidth: 980,
               height: "min(94vh, 900px)",
-              background: "var(--bg-secondary)",
+              background: "rgba(14, 11, 7, 0.92)",
+              backdropFilter: "blur(24px) saturate(1.4)",
+              WebkitBackdropFilter: "blur(24px) saturate(1.4)",
               border: "1px solid var(--border-accent)",
-              borderRadius: "4px",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 40px rgba(199, 255, 79, 0.08)",
+              borderRadius: "24px",
+              boxShadow: "0 28px 64px -12px rgba(0, 0, 0, 0.88), 0 0 48px rgba(245, 184, 65, 0.1)",
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
@@ -111,14 +129,19 @@ export default function ResumeModal({
               }}
             >
               {/* File Title & Info */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", minWidth: 0, flex: "1 1 auto" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0, flex: "1 1 auto" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }} className="hidden-on-tiny">
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ff5f57" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ffbd2e" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#28c941" }} />
+                </div>
                 <div
                   style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "3px",
+                    width: 34,
+                    height: 34,
+                    borderRadius: "10px",
                     background: "var(--accent-dim)",
-                    border: "1px solid rgba(199, 255, 79, 0.3)",
+                    border: "1px solid rgba(245, 184, 65, 0.3)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -141,7 +164,7 @@ export default function ResumeModal({
                       textOverflow: "ellipsis",
                     }}
                   >
-                    Mahesh_Resume.pdf
+                    Mahesh&apos;s Resume
                   </div>
                   <div
                     style={{
@@ -164,21 +187,39 @@ export default function ResumeModal({
               </div>
 
               {/* Actions */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexShrink: 0 }}>
-                <a
-                  href="/Mahesh_Resume.pdf"
-                  download="Mahesh_Resume.pdf"
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.94 }}
+                  onClick={triggerAnimatedDownload}
                   className="btn-primary"
                   style={{
-                    padding: "0.45rem clamp(0.6rem, 1.5vw, 0.9rem)",
+                    padding: "0.5rem clamp(0.75rem, 1.5vw, 1.05rem)",
                     fontSize: "0.75rem",
-                    gap: "0.35rem",
+                    gap: "0.4rem",
                   }}
-                  title="Direct Download PDF"
+                  title="Download PDF"
                 >
-                  <FileDown size={14} />
-                  <span>Download</span>
-                </a>
+                  <motion.span
+                    animate={
+                      downloadState === "downloading"
+                        ? { y: [0, 3, 0] }
+                        : { y: 0 }
+                    }
+                    transition={{ repeat: downloadState === "downloading" ? Infinity : 0, duration: 0.45 }}
+                    style={{ display: "inline-flex", alignItems: "center" }}
+                  >
+                    {downloadState === "done" ? <Check size={14} /> : <FileDown size={14} />}
+                  </motion.span>
+                  <span>
+                    {downloadState === "downloading"
+                      ? "Downloading..."
+                      : downloadState === "done"
+                      ? "Downloaded"
+                      : "Download"}
+                  </span>
+                </motion.button>
 
                 <a
                   href="/Mahesh_Resume.pdf"
@@ -204,9 +245,9 @@ export default function ResumeModal({
                     background: "transparent",
                     border: "1px solid var(--border-subtle)",
                     color: "var(--text-secondary)",
-                    width: 32,
-                    height: 32,
-                    borderRadius: "3px",
+                    width: 34,
+                    height: 34,
+                    borderRadius: "999px",
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
@@ -243,7 +284,7 @@ export default function ResumeModal({
               {/* PDF Viewer Iframe */}
               <iframe
                 src="/Mahesh_Resume.pdf#toolbar=1&navpanes=0&scrollbar=1"
-                title="Mahesh's Resume Document"
+                title="Mahesh's Resume"
                 style={{
                   width: "100%",
                   height: "100%",
@@ -280,7 +321,7 @@ export default function ResumeModal({
                 >
                   <ShieldCheck size={14} style={{ color: "var(--accent)", flexShrink: 0 }} />
                   <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    Mahesh • Full Stack & AI Engineering • Madurai, TN
+                    Mahesh • Full Stack & AI Engineering • India
                   </span>
                 </div>
 
@@ -306,7 +347,7 @@ export default function ResumeModal({
                   <span style={{ color: "var(--text-muted)", fontSize: "0.7rem" }}>•</span>
                   <a
                     href="/Mahesh_Resume.pdf"
-                    download="Mahesh_Resume.pdf"
+                    download="Mahesh's Resume.pdf"
                     style={{
                       fontFamily: "var(--font-mono), monospace",
                       fontSize: "0.7rem",

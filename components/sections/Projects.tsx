@@ -1,29 +1,17 @@
 "use client";
 
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import {
   ArrowUpRight,
   ExternalLink,
-  Layers,
-  Code2,
   CheckCircle2,
   Cpu,
-  Sparkles,
-  ChevronRight,
-  ShieldAlert,
 } from "lucide-react";
 import { projects, type Project } from "@/data/profile";
-import { Reveal, Stagger, fadeUp, fadeIn } from "../motion";
-import VizunaMockup from "../projects/VizunaMockup";
-import ThiraiFlixMockup from "../projects/ThiraiFlixMockup";
-import FoodDiscoveryMockup from "../projects/FoodDiscoveryMockup";
-
-const mockups: Record<string, React.ComponentType> = {
-  vizuna: VizunaMockup,
-  "thirai-flix": ThiraiFlixMockup,
-  "food-discovery": FoodDiscoveryMockup,
-};
+import { Reveal, fadeUp, fadeIn } from "../motion";
+import LiveProjectPreview from "../projects/LiveProjectPreview";
+import SkillIcon from "../ui/SkillIcon";
 
 export default function Projects() {
   const [filter, setFilter] = useState<"all" | "professional" | "personal">("all");
@@ -72,16 +60,20 @@ export default function Projects() {
                 }}
               >
                 Production systems &{" "}
-                <span style={{ color: "var(--accent)" }}>AI products</span>.
+                <span className="text-gradient-gold">AI products</span>.
               </h2>
             </div>
 
-            {/* Filter pills */}
+            {/* Animated Filter Pills */}
             <div
               style={{
-                display: "flex",
-                background: "var(--bg-secondary)",
+                display: "inline-flex",
+                flexWrap: "wrap",
+                background: "rgba(18, 15, 10, 0.65)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
                 border: "1px solid var(--divider)",
+                borderRadius: "999px",
                 padding: "4px",
                 gap: "4px",
               }}
@@ -90,31 +82,48 @@ export default function Projects() {
                 { label: `All (${projects.length})`, val: "all" },
                 { label: "Professional", val: "professional" },
                 { label: "Personal / AI", val: "personal" },
-              ].map((tab) => (
-                <button
-                  key={tab.val}
-                  onClick={() => setFilter(tab.val as typeof filter)}
-                  style={{
-                    fontFamily: "var(--font-mono), monospace",
-                    fontSize: "0.6875rem",
-                    padding: "0.4rem 0.85rem",
-                    border: "none",
-                    background:
-                      filter === tab.val ? "var(--accent)" : "transparent",
-                    color:
-                      filter === tab.val
-                        ? "var(--bg-primary)"
-                        : "var(--text-secondary)",
-                    fontWeight: filter === tab.val ? 700 : 500,
-                    cursor: "pointer",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              ].map((tab) => {
+                const isActive = filter === tab.val;
+                return (
+                  <button
+                    key={tab.val}
+                    type="button"
+                    onClick={() => setFilter(tab.val as typeof filter)}
+                    style={{
+                      position: "relative",
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: "0.7rem",
+                      padding: "0.45rem 1rem",
+                      border: "none",
+                      borderRadius: "999px",
+                      background: "transparent",
+                      color: isActive ? "#090805" : "var(--text-secondary)",
+                      fontWeight: isActive ? 700 : 500,
+                      cursor: "pointer",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.08em",
+                      transition: "color 0.2s ease",
+                      zIndex: 1,
+                    }}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="project-filter-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          borderRadius: "999px",
+                          background: "var(--accent)",
+                          boxShadow: "0 4px 18px rgba(245, 184, 65, 0.35)",
+                          zIndex: -1,
+                        }}
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </Reveal>
@@ -126,14 +135,14 @@ export default function Projects() {
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
                 <ProjectShowcase
                   project={project}
-                  index={i}
                   reversed={i % 2 === 1}
                 />
               </motion.div>
@@ -147,53 +156,29 @@ export default function Projects() {
 
 function ProjectShowcase({
   project,
-  index,
   reversed,
 }: {
   project: Project;
-  index: number;
   reversed: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.15 });
   const [activeTab, setActiveTab] = useState<"contributions" | "architecture">("contributions");
-  const MockupComponent = mockups[project.id];
 
   return (
-    <div
-      ref={ref}
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       style={{
-        background: "var(--bg-secondary)",
-        border: "1px solid var(--divider)",
+        background: "rgba(18, 15, 10, 0.58)",
+        backdropFilter: "blur(22px) saturate(1.35)",
+        WebkitBackdropFilter: "blur(22px) saturate(1.35)",
+        border: "1px solid rgba(245, 184, 65, 0.18)",
+        borderRadius: "24px",
         position: "relative",
+        overflow: "hidden",
+        boxShadow:
+          "0 24px 64px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 138, 0.08)",
       }}
     >
-      {/* Corner Technical Accents */}
-      <span
-        style={{
-          position: "absolute",
-          top: -1,
-          left: -1,
-          width: 14,
-          height: 14,
-          borderTop: "2px solid var(--accent)",
-          borderLeft: "2px solid var(--accent)",
-          zIndex: 5,
-        }}
-      />
-      <span
-        style={{
-          position: "absolute",
-          bottom: -1,
-          right: -1,
-          width: 14,
-          height: 14,
-          borderBottom: "2px solid var(--accent)",
-          borderRight: "2px solid var(--accent)",
-          zIndex: 5,
-        }}
-      />
-
       {/* Project Card Header Ribbon */}
       <div
         style={{
@@ -201,20 +186,23 @@ function ProjectShowcase({
           flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: "1rem",
+          gap: "0.75rem 1rem",
           padding: "1rem clamp(1.25rem, 3vw, 2rem)",
-          borderBottom: "1px solid var(--divider)",
-          background: "rgba(18, 20, 23, 0.7)",
+          borderBottom: "1px solid var(--divider-subtle)",
+          background: "rgba(255, 224, 138, 0.03)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
           <span
             style={{
               fontFamily: "var(--font-mono), monospace",
-              fontSize: "0.8rem",
+              fontSize: "0.78rem",
               fontWeight: 700,
-              color: "var(--accent)",
-              letterSpacing: "0.15em",
+              color: "#090805",
+              background: "var(--accent)",
+              padding: "0.2rem 0.65rem",
+              borderRadius: "999px",
+              letterSpacing: "0.08em",
             }}
           >
             {project.index}
@@ -222,18 +210,6 @@ function ProjectShowcase({
           <span
             className="tech-tag"
             style={{
-              background:
-                project.category === "professional"
-                  ? "rgba(140, 169, 255, 0.12)"
-                  : "var(--accent-dim)",
-              color:
-                project.category === "professional"
-                  ? "var(--accent-secondary)"
-                  : "var(--accent)",
-              borderColor:
-                project.category === "professional"
-                  ? "rgba(140, 169, 255, 0.25)"
-                  : undefined,
               fontSize: "0.65rem",
               textTransform: "uppercase",
             }}
@@ -266,29 +242,38 @@ function ProjectShowcase({
       </div>
 
       {/* Main 2-Column Grid */}
-      <div
-        className={`project-grid ${reversed ? "project-grid-reversed" : ""}`}
-      >
+      <div className={`project-grid ${reversed ? "project-grid-reversed" : ""}`}>
         {/* Left / Mockup Interactive Frame */}
         <div
           className="project-visual-wrapper"
           style={{
             order: reversed ? 2 : 1,
             position: "relative",
-            borderRight: reversed ? "none" : "1px solid var(--divider)",
-            borderLeft: reversed ? "1px solid var(--divider)" : "none",
+            padding: "clamp(0.75rem, 2vw, 1.25rem)",
             display: "flex",
             flexDirection: "column",
+            justifyContent: "center",
           }}
         >
-          {MockupComponent && <MockupComponent />}
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--divider-subtle)",
+              width: "100%",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <LiveProjectPreview project={project} />
+          </div>
         </div>
 
         {/* Right / Information & Technical Tabs */}
         <div
           style={{
             order: reversed ? 1 : 2,
-            padding: "clamp(1.5rem, 3.5vw, 2.5rem)",
+            padding: "clamp(1.25rem, 3.5vw, 2.5rem)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -311,7 +296,7 @@ function ProjectShowcase({
             <p
               style={{
                 fontSize: "0.85rem",
-                color: "var(--accent)",
+                color: "var(--accent-secondary)",
                 fontFamily: "var(--font-mono), monospace",
                 marginBottom: "1rem",
               }}
@@ -331,7 +316,16 @@ function ProjectShowcase({
             </p>
 
             {/* Metrics Ribbon */}
-            <div className="project-metrics-grid">
+            <div
+              className="project-metrics-grid"
+              style={{
+                borderRadius: "14px",
+                background: "rgba(9, 8, 5, 0.45)",
+                border: "1px solid var(--divider-subtle)",
+                padding: "0.85rem 1rem",
+                marginBottom: "1.5rem",
+              }}
+            >
               {project.metrics.map((m, idx) => (
                 <div key={idx}>
                   <div
@@ -363,85 +357,64 @@ function ProjectShowcase({
               ))}
             </div>
 
-            {/* Deep-Dive Subtabs */}
+            {/* Deep-Dive Pill Subtabs */}
             <div style={{ marginBottom: "1rem" }}>
               <div
                 style={{
-                  display: "flex",
-                  gap: "0.5rem",
-                  borderBottom: "1px solid var(--divider-subtle)",
-                  paddingBottom: "0.5rem",
+                  display: "inline-flex",
+                  flexWrap: "wrap",
+                  gap: "0.35rem",
+                  background: "rgba(9, 8, 5, 0.55)",
+                  border: "1px solid var(--divider-subtle)",
+                  borderRadius: "999px",
+                  padding: "4px",
                   marginBottom: "1rem",
                 }}
               >
-                <button
-                  onClick={() => setActiveTab("contributions")}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    fontFamily: "var(--font-mono), monospace",
-                    fontSize: "0.7rem",
-                    color:
-                      activeTab === "contributions"
-                        ? "var(--accent)"
-                        : "var(--text-muted)",
-                    cursor: "pointer",
-                    padding: "0.2rem 0",
-                    position: "relative",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                  }}
-                >
-                  My Deliverables
-                  {activeTab === "contributions" && (
-                    <motion.div
-                      layoutId={`tab-line-${project.id}`}
+                {[
+                  { id: "contributions", label: "My Deliverables" },
+                  { id: "architecture", label: "Architecture & Invariants" },
+                ].map((sub) => {
+                  const active = activeTab === sub.id;
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => setActiveTab(sub.id as typeof activeTab)}
                       style={{
-                        position: "absolute",
-                        bottom: -9,
-                        left: 0,
-                        right: 0,
-                        height: 2,
-                        background: "var(--accent)",
+                        position: "relative",
+                        background: "transparent",
+                        border: "none",
+                        borderRadius: "999px",
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: "0.68rem",
+                        color: active ? "#090805" : "var(--text-muted)",
+                        fontWeight: active ? 700 : 500,
+                        cursor: "pointer",
+                        padding: "0.38rem 0.9rem",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        transition: "color 0.2s ease",
+                        zIndex: 1,
                       }}
-                    />
-                  )}
-                </button>
-
-                <button
-                  onClick={() => setActiveTab("architecture")}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    fontFamily: "var(--font-mono), monospace",
-                    fontSize: "0.7rem",
-                    color:
-                      activeTab === "architecture"
-                        ? "var(--accent)"
-                        : "var(--text-muted)",
-                    cursor: "pointer",
-                    padding: "0.2rem 0",
-                    position: "relative",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                    marginLeft: "1rem",
-                  }}
-                >
-                  Architecture & Invariants
-                  {activeTab === "architecture" && (
-                    <motion.div
-                      layoutId={`tab-line-${project.id}`}
-                      style={{
-                        position: "absolute",
-                        bottom: -9,
-                        left: 0,
-                        right: 0,
-                        height: 2,
-                        background: "var(--accent)",
-                      }}
-                    />
-                  )}
-                </button>
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId={`tab-pill-${project.id}`}
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            borderRadius: "999px",
+                            background: "var(--accent)",
+                            zIndex: -1,
+                          }}
+                        />
+                      )}
+                      {sub.label}
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Tab Content */}
@@ -449,9 +422,10 @@ function ProjectShowcase({
                 {activeTab === "contributions" ? (
                   <motion.ul
                     key="contrib"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22 }}
                     style={{
                       listStyle: "none",
                       display: "flex",
@@ -460,8 +434,11 @@ function ProjectShowcase({
                     }}
                   >
                     {project.contributions.map((c, i) => (
-                      <li
+                      <motion.li
                         key={i}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.04, duration: 0.25 }}
                         style={{
                           fontSize: "var(--fs-small)",
                           color: "var(--text-secondary)",
@@ -477,15 +454,16 @@ function ProjectShowcase({
                           style={{ flexShrink: 0, marginTop: "0.2rem" }}
                         />
                         <span>{c}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </motion.ul>
                 ) : (
                   <motion.ul
                     key="arch"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22 }}
                     style={{
                       listStyle: "none",
                       display: "flex",
@@ -494,8 +472,11 @@ function ProjectShowcase({
                     }}
                   >
                     {project.architectureHighlights.map((arch, i) => (
-                      <li
+                      <motion.li
                         key={i}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.04, duration: 0.25 }}
                         style={{
                           fontSize: "var(--fs-small)",
                           color: "var(--text-secondary)",
@@ -511,7 +492,7 @@ function ProjectShowcase({
                           style={{ flexShrink: 0, marginTop: "0.2rem" }}
                         />
                         <span>{arch}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </motion.ul>
                 )}
@@ -523,14 +504,19 @@ function ProjectShowcase({
               style={{
                 display: "flex",
                 flexWrap: "wrap",
-                gap: "0.4rem",
+                gap: "0.45rem",
                 marginTop: "1.25rem",
                 marginBottom: "1.5rem",
               }}
             >
               {project.technologies.map((t) => (
-                <span key={t} className="tech-tag">
-                  {t}
+                <span
+                  key={t}
+                  className="tech-tag"
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+                >
+                  <SkillIcon name={t} size={13} />
+                  <span>{t}</span>
                 </span>
               ))}
             </div>
@@ -539,7 +525,9 @@ function ProjectShowcase({
           {/* CTA Link Buttons */}
           <div style={{ paddingTop: "1rem", borderTop: "1px solid var(--divider-subtle)" }}>
             {project.websiteUrl ? (
-              <a
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 href={project.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -552,7 +540,7 @@ function ProjectShowcase({
               >
                 {project.ctaText}
                 <ArrowUpRight size={15} />
-              </a>
+              </motion.a>
             ) : project.ctaDisabled ? (
               <span
                 className="btn-secondary"
@@ -576,14 +564,18 @@ function ProjectShowcase({
                 </span>
               </span>
             ) : (
-              <button className="btn-secondary">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="btn-secondary"
+              >
                 {project.ctaText}
                 <ExternalLink size={14} />
-              </button>
+              </motion.button>
             )}
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

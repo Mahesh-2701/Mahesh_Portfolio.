@@ -243,7 +243,7 @@ export default function FoodDiscoveryMockup() {
             {/* Geo Radar & Active Spot Banner */}
             <div
               style={{
-                background: "linear-gradient(135deg, rgba(199, 255, 79, 0.05) 0%, #090B0E 100%)",
+                background: "linear-gradient(135deg, rgba(245, 184, 65, 0.05) 0%, #090B0E 100%)",
                 padding: "1rem 1.25rem",
                 borderBottom: "1px solid var(--divider-subtle)",
                 display: "flex",
@@ -465,7 +465,7 @@ export default function FoodDiscoveryMockup() {
                     maxWidth: "85%",
                     background: msg.sender === "user" ? "var(--bg-tertiary)" : "var(--bg-primary)",
                     border: `1px solid ${
-                      msg.sender === "user" ? "var(--divider)" : "rgba(199, 255, 79, 0.25)"
+                      msg.sender === "user" ? "var(--divider)" : "rgba(245, 184, 65, 0.25)"
                     }`,
                     padding: "0.6rem 0.85rem",
                     fontSize: "0.75rem",

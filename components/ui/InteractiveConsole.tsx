@@ -173,15 +173,17 @@ export default function InteractiveConsole() {
             display: "inline-flex",
             alignItems: "center",
             gap: "0.6rem",
-            background: "rgba(18, 20, 23, 0.95)",
-            backdropFilter: "blur(12px)",
+            background: "rgba(16, 13, 8, 0.86)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
             border: "1px solid var(--divider)",
+            borderRadius: "999px",
             padding: "0.65rem 1.15rem",
             color: "var(--text-primary)",
             fontFamily: "var(--font-mono), monospace",
             fontSize: "0.75rem",
             cursor: "pointer",
-            boxShadow: "0 8px 30px rgba(0,0,0,0.5)",
+            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.55)",
             transition: "all 0.3s ease",
           }}
           onMouseEnter={(e) => {
@@ -198,11 +200,12 @@ export default function InteractiveConsole() {
           <span
             style={{
               fontSize: "0.6rem",
-              background: "var(--bg-primary)",
-              border: "1px solid var(--divider)",
-              padding: "2px 5px",
-              color: "var(--text-muted)",
-              marginLeft: "0.25rem",
+              background: "var(--accent-dim)",
+              border: "1px solid rgba(245, 184, 65, 0.25)",
+              borderRadius: "999px",
+              padding: "2px 7px",
+              color: "var(--accent)",
+              marginLeft: "0.2rem",
             }}
           >
             ⌘K
@@ -224,12 +227,15 @@ export default function InteractiveConsole() {
               right: "clamp(1rem, 3vw, 2rem)",
               width: "min(620px, calc(100vw - 2rem))",
               height: isMinimized ? "46px" : "420px",
-              background: "#08090B",
+              background: "rgba(10, 8, 5, 0.92)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
               border: "1px solid var(--divider)",
+              borderRadius: "20px",
               zIndex: 95,
               display: "flex",
               flexDirection: "column",
-              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(199, 255, 79, 0.05)",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(245, 184, 65, 0.05)",
               overflow: "hidden",
             }}
           >

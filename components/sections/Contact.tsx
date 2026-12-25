@@ -7,15 +7,19 @@ import {
   Phone,
   Copy,
   Check,
-  ArrowUpRight,
   Send,
-  Clock,
-  MapPin,
-  Sparkles,
   FileDown,
+  User,
+  Tag,
+  MessageSquare,
 } from "lucide-react";
 import { profile } from "@/data/profile";
-import { Reveal, Stagger, fadeUp, fadeIn } from "../motion";
+import { Reveal, fadeUp, fadeIn } from "../motion";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
+import SocialIconButton, {
+  GithubBrandIcon,
+  LinkedinBrandIcon,
+} from "../ui/SocialIconButton";
 
 function LinkedinIcon({ size = 16 }: { size?: number }) {
   return (
@@ -192,44 +196,6 @@ export default function Contact() {
                 <span style={{ color: "var(--accent)" }}>exceptional</span> software.
               </h2>
             </div>
-
-            {/* Local time & location status */}
-            <div
-              style={{
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--divider)",
-                padding: "0.85rem 1.25rem",
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.4rem",
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: "var(--fs-small)",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  color: "var(--accent)",
-                }}
-              >
-                <Clock size={14} />
-                <span>Madurai, IN: {localTime || "11:55 AM IST"}</span>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  color: "var(--text-muted)",
-                  fontSize: "0.75rem",
-                }}
-              >
-                <MapPin size={13} />
-                <span>09.94° N, 78.12° E • Available for discussions</span>
-              </div>
-            </div>
           </div>
         </Reveal>
 
@@ -241,9 +207,13 @@ export default function Contact() {
               <div
                 style={{
                   background: "var(--bg-secondary)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
                   border: "1px solid var(--divider)",
+                  borderRadius: "24px",
                   padding: "clamp(1.5rem, 3vw, 2.25rem)",
                   position: "relative",
+                  boxShadow: "0 20px 56px -18px rgba(0, 0, 0, 0.65)",
                 }}
               >
                 <div
@@ -260,25 +230,29 @@ export default function Contact() {
                 </div>
 
                 {/* Email card */}
-                <div
+                <motion.div
+                  whileHover={{ y: -2 }}
                   style={{
                     display: "flex",
                     flexWrap: "wrap",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "1rem 1.25rem",
-                    background: "var(--bg-primary)",
+                    padding: "1rem 1.2rem",
+                    background: "rgba(9, 8, 5, 0.6)",
                     border: "1px solid var(--divider)",
+                    borderRadius: "16px",
                     gap: "1rem",
                     marginBottom: "1rem",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.9rem" }}>
                     <div
                       style={{
-                        width: 36,
-                        height: 36,
+                        width: 40,
+                        height: 40,
+                        borderRadius: "12px",
                         background: "var(--accent-dim)",
+                        border: "1px solid rgba(245, 184, 65, 0.28)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -321,6 +295,7 @@ export default function Contact() {
 
                   <div style={{ display: "flex", gap: "0.5rem" }}>
                     <button
+                      type="button"
                       onClick={() => copyToClipboard(profile.email, "email")}
                       style={{
                         display: "inline-flex",
@@ -329,9 +304,10 @@ export default function Contact() {
                         fontFamily: "var(--font-mono), monospace",
                         fontSize: "0.7rem",
                         color: copiedEmail ? "var(--accent)" : "var(--text-secondary)",
-                        background: "var(--bg-secondary)",
+                        background: "rgba(255, 224, 138, 0.05)",
                         border: "1px solid var(--divider)",
-                        padding: "0.4rem 0.75rem",
+                        borderRadius: "999px",
+                        padding: "0.4rem 0.85rem",
                         cursor: "pointer",
                       }}
                     >
@@ -342,35 +318,39 @@ export default function Contact() {
                       href={`mailto:${profile.email}`}
                       className="btn-primary"
                       style={{
-                        padding: "0.4rem 0.85rem",
+                        padding: "0.4rem 0.95rem",
                         fontSize: "0.75rem",
                       }}
                     >
                       Open Mail
                     </a>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Phone card */}
-                <div
+                <motion.div
+                  whileHover={{ y: -2 }}
                   style={{
                     display: "flex",
                     flexWrap: "wrap",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "1rem 1.25rem",
-                    background: "var(--bg-primary)",
+                    padding: "1rem 1.2rem",
+                    background: "rgba(9, 8, 5, 0.6)",
                     border: "1px solid var(--divider)",
+                    borderRadius: "16px",
                     gap: "1rem",
-                    marginBottom: "1.25rem",
+                    marginBottom: "1.35rem",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.9rem" }}>
                     <div
                       style={{
-                        width: 36,
-                        height: 36,
-                        background: "rgba(140, 169, 255, 0.1)",
+                        width: 40,
+                        height: 40,
+                        borderRadius: "12px",
+                        background: "var(--accent-dim)",
+                        border: "1px solid rgba(245, 184, 65, 0.28)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -412,6 +392,7 @@ export default function Contact() {
 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                     <button
+                      type="button"
                       onClick={() => copyToClipboard(profile.phone, "phone")}
                       style={{
                         display: "inline-flex",
@@ -420,9 +401,10 @@ export default function Contact() {
                         fontFamily: "var(--font-mono), monospace",
                         fontSize: "0.7rem",
                         color: copiedPhone ? "var(--accent)" : "var(--text-secondary)",
-                        background: "var(--bg-secondary)",
+                        background: "rgba(255, 224, 138, 0.05)",
                         border: "1px solid var(--divider)",
-                        padding: "0.4rem 0.75rem",
+                        borderRadius: "999px",
+                        padding: "0.4rem 0.85rem",
                         cursor: "pointer",
                       }}
                     >
@@ -433,12 +415,13 @@ export default function Contact() {
                       href="https://wa.me/916379854894?text=Hi%20Mahesh%2C%20I%20came%20across%20your%20portfolio"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary"
+                      className="btn-secondary"
                       style={{
-                        padding: "0.4rem 0.85rem",
+                        padding: "0.4rem 0.9rem",
                         fontSize: "0.75rem",
-                        background: "#25D366",
-                        color: "#000",
+                        background: "var(--accent-dim)",
+                        borderColor: "rgba(245, 184, 65, 0.45)",
+                        color: "var(--accent)",
                       }}
                     >
                       <WhatsAppIcon size={14} />
@@ -448,62 +431,47 @@ export default function Contact() {
                       href={`tel:${profile.phone.replace(/\s+/g, "")}`}
                       className="btn-secondary"
                       style={{
-                        padding: "0.4rem 0.85rem",
+                        padding: "0.4rem 0.9rem",
                         fontSize: "0.75rem",
                       }}
                     >
                       Call
                     </a>
                   </div>
-                </div>
+                </motion.div>
 
-                {/* Profiles & Links */}
+                {/* Profiles & Links (Uiverse SocialIconButtons + Resume Pill) */}
                 <div
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))",
-                    gap: "0.75rem",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.85rem",
                   }}
                 >
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{
-                      justifyContent: "space-between",
-                      padding: "0.75rem 1rem",
-                      fontSize: "0.8rem",
-                    }}
-                  >
-                    <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <LinkedinIcon size={16} />
-                      LinkedIn Profile
-                    </span>
-                    <ArrowUpRight size={14} />
-                  </a>
-
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{
-                      justifyContent: "space-between",
-                      padding: "0.75rem 1rem",
-                      fontSize: "0.8rem",
-                    }}
-                  >
-                    <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <GithubIcon size={16} />
-                      GitHub Profile
-                    </span>
-                    <ArrowUpRight size={14} />
-                  </a>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
+                    <SocialIconButton
+                      href={profile.linkedin}
+                      label="LinkedIn Profile"
+                      icon={<LinkedinBrandIcon size={18} />}
+                    />
+                    <SocialIconButton
+                      href={profile.github}
+                      label="GitHub Profile"
+                      icon={<GithubBrandIcon size={18} />}
+                    />
+                    <SocialIconButton
+                      href={`mailto:${profile.email}`}
+                      external={false}
+                      label="Send Email"
+                      icon={<Mail size={18} />}
+                    />
+                  </div>
 
                   <a
                     href="/Mahesh_Resume.pdf"
-                    download="Mahesh_Resume.pdf"
+                    download="Mahesh's Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => {
@@ -514,63 +482,17 @@ export default function Contact() {
                     }}
                     className="btn-secondary"
                     style={{
-                      justifyContent: "space-between",
-                      padding: "0.75rem 1rem",
-                      fontSize: "0.8rem",
-                      borderColor: "rgba(199, 255, 79, 0.4)",
+                      padding: "0.65rem 1.2rem",
+                      fontSize: "0.76rem",
+                      borderColor: "rgba(245, 184, 65, 0.42)",
                       color: "var(--accent)",
-                      background: "rgba(199, 255, 79, 0.05)",
+                      background: "rgba(245, 184, 65, 0.08)",
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <FileDown size={16} />
-                      Download Resume (PDF)
-                    </span>
-                    <ArrowUpRight size={14} />
+                    <FileDown size={15} />
+                    Resume (PDF)
                   </a>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Availability & Hiring notes */}
-            <Reveal variants={fadeUp} delay={0.3}>
-              <div
-                style={{
-                  background: "rgba(199, 255, 79, 0.04)",
-                  border: "1px solid rgba(199, 255, 79, 0.2)",
-                  padding: "1.25rem 1.5rem",
-                  display: "flex",
-                  gap: "1rem",
-                  alignItems: "flex-start",
-                }}
-              >
-                <Sparkles
-                  size={20}
-                  color="var(--accent)"
-                  style={{ flexShrink: 0, marginTop: "0.15rem" }}
-                />
-                <div>
-                  <div
-                    style={{
-                      fontFamily: "var(--font-mono), monospace",
-                      fontSize: "0.7rem",
-                      color: "var(--accent)",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      marginBottom: "0.25rem",
-                    }}
-                  >
-                    Availability Status
-                  </div>
-                  <p
-                    style={{
-                      fontSize: "var(--fs-small)",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    Currently developing full-stack & AI products at Dot Com Infoway. Open to conversations regarding innovative Full Stack and AI Engineering challenges.
-                  </p>
                 </div>
               </div>
             </Reveal>
@@ -578,25 +500,43 @@ export default function Contact() {
 
           {/* Right Column: Direct Message Composer */}
           <Reveal variants={fadeUp} delay={0.25}>
-            <div
-              style={{
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--divider)",
-                padding: "clamp(1.5rem, 3vw, 2.25rem)",
-                position: "relative",
-              }}
-            >
-              <div
+            <Tilt maxTilt={4} perspective={1100}>
+              <TiltContent
                 style={{
-                  fontFamily: "var(--font-mono), monospace",
-                  fontSize: "0.65rem",
-                  color: "var(--text-muted)",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
-                  marginBottom: "0.5rem",
+                  background: "var(--bg-secondary)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  border: "1px solid var(--divider)",
+                  borderRadius: "24px",
+                  padding: "clamp(1.5rem, 3vw, 2.25rem)",
+                  position: "relative",
+                  boxShadow: "0 20px 56px -18px rgba(0, 0, 0, 0.65)",
                 }}
               >
-                Quick Message Dispatch
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: "1rem",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ff5f57" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ffbd2e" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#28c941" }} />
+                </div>
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: "0.65rem",
+                    color: "var(--accent)",
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Quick Message Dispatch
+                </span>
               </div>
               <h3
                 className="font-display"
@@ -757,28 +697,42 @@ export default function Contact() {
                     >
                       Your Name
                     </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g., Sarah Chen"
-                      value={formState.name}
-                      onChange={(e) =>
-                        setFormState({ ...formState, name: e.target.value })
-                      }
-                      style={{
-                        width: "100%",
-                        padding: "0.75rem 1rem",
-                        background: "var(--bg-primary)",
-                        border: "1px solid var(--divider)",
-                        color: "var(--text-primary)",
-                        fontFamily: "inherit",
-                        fontSize: "var(--fs-small)",
-                        outline: "none",
-                        transition: "border-color 0.2s ease",
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
-                      onBlur={(e) => (e.target.style.borderColor = "var(--divider)")}
-                    />
+                    <div style={{ position: "relative" }}>
+                      <User
+                        size={15}
+                        color="var(--accent)"
+                        style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}
+                      />
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g., Sarah Chen"
+                        value={formState.name}
+                        onChange={(e) =>
+                          setFormState({ ...formState, name: e.target.value })
+                        }
+                        style={{
+                          width: "100%",
+                          padding: "0.85rem 1rem 0.85rem 2.65rem",
+                          borderRadius: "16px",
+                          background: "rgba(9, 8, 5, 0.72)",
+                          border: "1px solid var(--divider)",
+                          color: "var(--text-primary)",
+                          fontFamily: "inherit",
+                          fontSize: "var(--fs-small)",
+                          outline: "none",
+                          transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                        }}
+                        onFocus={(e) => {
+                          e.target.style.borderColor = "var(--accent)";
+                          e.target.style.boxShadow = "0 0 0 3px rgba(245, 184, 65, 0.14)";
+                        }}
+                        onBlur={(e) => {
+                          e.target.style.borderColor = "var(--divider)";
+                          e.target.style.boxShadow = "none";
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -795,28 +749,42 @@ export default function Contact() {
                     >
                       Your Email
                     </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="sarah@company.com"
-                      value={formState.email}
-                      onChange={(e) =>
-                        setFormState({ ...formState, email: e.target.value })
-                      }
-                      style={{
-                        width: "100%",
-                        padding: "0.75rem 1rem",
-                        background: "var(--bg-primary)",
-                        border: "1px solid var(--divider)",
-                        color: "var(--text-primary)",
-                        fontFamily: "inherit",
-                        fontSize: "var(--fs-small)",
-                        outline: "none",
-                        transition: "border-color 0.2s ease",
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
-                      onBlur={(e) => (e.target.style.borderColor = "var(--divider)")}
-                    />
+                    <div style={{ position: "relative" }}>
+                      <Mail
+                        size={15}
+                        color="var(--accent)"
+                        style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}
+                      />
+                      <input
+                        type="email"
+                        required
+                        placeholder="sarah@company.com"
+                        value={formState.email}
+                        onChange={(e) =>
+                          setFormState({ ...formState, email: e.target.value })
+                        }
+                        style={{
+                          width: "100%",
+                          padding: "0.85rem 1rem 0.85rem 2.65rem",
+                          borderRadius: "16px",
+                          background: "rgba(9, 8, 5, 0.72)",
+                          border: "1px solid var(--divider)",
+                          color: "var(--text-primary)",
+                          fontFamily: "inherit",
+                          fontSize: "var(--fs-small)",
+                          outline: "none",
+                          transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                        }}
+                        onFocus={(e) => {
+                          e.target.style.borderColor = "var(--accent)";
+                          e.target.style.boxShadow = "0 0 0 3px rgba(245, 184, 65, 0.14)";
+                        }}
+                        onBlur={(e) => {
+                          e.target.style.borderColor = "var(--divider)";
+                          e.target.style.boxShadow = "none";
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -833,27 +801,41 @@ export default function Contact() {
                     >
                       Subject / Topic
                     </label>
-                    <input
-                      type="text"
-                      placeholder="e.g., Engineering Collaboration / Project"
-                      value={formState.subject}
-                      onChange={(e) =>
-                        setFormState({ ...formState, subject: e.target.value })
-                      }
-                      style={{
-                        width: "100%",
-                        padding: "0.75rem 1rem",
-                        background: "var(--bg-primary)",
-                        border: "1px solid var(--divider)",
-                        color: "var(--text-primary)",
-                        fontFamily: "inherit",
-                        fontSize: "var(--fs-small)",
-                        outline: "none",
-                        transition: "border-color 0.2s ease",
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
-                      onBlur={(e) => (e.target.style.borderColor = "var(--divider)")}
-                    />
+                    <div style={{ position: "relative" }}>
+                      <Tag
+                        size={15}
+                        color="var(--accent)"
+                        style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}
+                      />
+                      <input
+                        type="text"
+                        placeholder="e.g., Engineering Collaboration / Project"
+                        value={formState.subject}
+                        onChange={(e) =>
+                          setFormState({ ...formState, subject: e.target.value })
+                        }
+                        style={{
+                          width: "100%",
+                          padding: "0.85rem 1rem 0.85rem 2.65rem",
+                          borderRadius: "16px",
+                          background: "rgba(9, 8, 5, 0.72)",
+                          border: "1px solid var(--divider)",
+                          color: "var(--text-primary)",
+                          fontFamily: "inherit",
+                          fontSize: "var(--fs-small)",
+                          outline: "none",
+                          transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                        }}
+                        onFocus={(e) => {
+                          e.target.style.borderColor = "var(--accent)";
+                          e.target.style.boxShadow = "0 0 0 3px rgba(245, 184, 65, 0.14)";
+                        }}
+                        onBlur={(e) => {
+                          e.target.style.borderColor = "var(--divider)";
+                          e.target.style.boxShadow = "none";
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -870,32 +852,48 @@ export default function Contact() {
                     >
                       Message
                     </label>
-                    <textarea
-                      required
-                      rows={4}
-                      placeholder="Tell me about the engineering initiative, product challenge, or ideas..."
-                      value={formState.message}
-                      onChange={(e) =>
-                        setFormState({ ...formState, message: e.target.value })
-                      }
-                      style={{
-                        width: "100%",
-                        padding: "0.75rem 1rem",
-                        background: "var(--bg-primary)",
-                        border: "1px solid var(--divider)",
-                        color: "var(--text-primary)",
-                        fontFamily: "inherit",
-                        fontSize: "var(--fs-small)",
-                        outline: "none",
-                        resize: "vertical",
-                        transition: "border-color 0.2s ease",
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
-                      onBlur={(e) => (e.target.style.borderColor = "var(--divider)")}
-                    />
+                    <div style={{ position: "relative" }}>
+                      <MessageSquare
+                        size={15}
+                        color="var(--accent)"
+                        style={{ position: "absolute", left: "1rem", top: "1rem", pointerEvents: "none" }}
+                      />
+                      <textarea
+                        required
+                        rows={4}
+                        placeholder="Tell me about the engineering initiative, product challenge, or ideas..."
+                        value={formState.message}
+                        onChange={(e) =>
+                          setFormState({ ...formState, message: e.target.value })
+                        }
+                        style={{
+                          width: "100%",
+                          padding: "0.85rem 1rem 0.85rem 2.65rem",
+                          borderRadius: "16px",
+                          background: "rgba(9, 8, 5, 0.72)",
+                          border: "1px solid var(--divider)",
+                          color: "var(--text-primary)",
+                          fontFamily: "inherit",
+                          fontSize: "var(--fs-small)",
+                          outline: "none",
+                          resize: "vertical",
+                          transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                        }}
+                        onFocus={(e) => {
+                          e.target.style.borderColor = "var(--accent)";
+                          e.target.style.boxShadow = "0 0 0 3px rgba(245, 184, 65, 0.14)";
+                        }}
+                        onBlur={(e) => {
+                          e.target.style.borderColor = "var(--divider)";
+                          e.target.style.boxShadow = "none";
+                        }}
+                      />
+                    </div>
                   </div>
 
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={isSubmitting}
                     className="btn-primary"
@@ -913,10 +911,11 @@ export default function Contact() {
                         Send Note
                       </>
                     )}
-                  </button>
+                  </motion.button>
                 </form>
               )}
-            </div>
+              </TiltContent>
+            </Tilt>
           </Reveal>
         </div>
       </div>
